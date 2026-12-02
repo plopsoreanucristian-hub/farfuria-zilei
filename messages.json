@@ -1,0 +1,65 @@
+{
+ "12": {
+  "zile": {
+   "1": "Ziua 1. Nu începi o dietă, începi un obicei. Azi ai nevoie doar de caserolă, cină și desertul planificat.",
+   "2": "Ziua 2. Foamea de seară poate fi încă acolo. E normal: corpul abia învață ritmul nou.",
+   "3": "Ziua 3. Cele mai grele zile sunt primele. Fiecare zi de acum e mai ușoară decât ieri.",
+   "7": "O săptămână întreagă. Partea cea mai grea, începutul, e în spate.",
+   "10": "Ziua 10. Rămâi pe ritm, fără să fie nevoie de perfecțiune.",
+   "12": "Ziua 12. Pe aici renunțai înainte. Acum știi de ce: foamea de seară și pofta de dulce. Și ai un plan pentru amândouă.",
+   "13": "Ziua 13. Mâine e linia de sosire a primei faze. Încă o zi.",
+   "14": "Ziua 14. Ai trecut de punctul unde renunțai înainte. Asta e o victorie adevărată.",
+   "15": "Ziua 15. Teritoriu nou. De aici înainte, fiecare zi e mai mult decât ai reușit până acum.",
+   "21": "Trei săptămâni. Obiceiurile încep să se lege: nu mai e efort, e ritm.",
+   "30": "O lună! Deschide Progres și uită-te la linia roșie.",
+   "42": "Șase săptămâni. Ai făcut deja ce făceau puțini.",
+   "56": "Ziua 56: pauza de dietă se încheie. Pornești blocul următor odihnit."
+  },
+  "rotatie": [
+   "Azi nu trebuie să fie perfect. Trebuie doar să fie suficient de bun.",
+   "Fiecare caserolă luată de acasă înseamnă o seară fără foame de lup.",
+   "Nu numeri kilograme azi. Numeri zile bune.",
+   "O masă ratată nu strică ziua. Următoarea masă contează.",
+   "Mănânci aceeași mâncare ca familia. Doar porția e a ta.",
+   "Pofta e un val: urcă, apoi coboară. Tu doar aștepți 10 minute.",
+   "Desertul de diseară e deja în plan. Nu trebuie să-l câștigi.",
+   "Ce faci azi poți face și peste un an. Asta e diferența față de dietele de până acum.",
+   "Media pe 7 zile coboară încet. Încet înseamnă că rămâne jos.",
+   "Bea un pahar de apă acum. Corpul confundă des setea cu foamea.",
+   "Nu ai nevoie de motivație în fiecare zi. Planul merge și în zilele fără chef.",
+   "Cântarul a urcat? Apă, sare, somn. Uită-te la medie, nu la cifra de azi.",
+   "Caserola de la prânz decide cum arată seara. Mănânc-o.",
+   "Fiecare poftă trecută o face pe următoarea mai slabă.",
+   "Ai mai trecut prin zile grele. Și pe asta o duci.",
+   "Gătești o dată, mănânci bine de două ori: cina și caserola de mâine.",
+   "Somnul e parte din plan. Diseară, culcă-te cu 30 de minute mai devreme.",
+   "Copiii văd ce pui în farfurie. Salata ta de azi e și lecția lor.",
+   "Nu te compara cu alții. Compară-te cu tine de acum o lună.",
+   "Azi e o zi obișnuită. Zilele obișnuite, una după alta, fac rezultatul."
+  ]
+ },
+ "16": [
+  "16:00. Bea un pahar mare de apă: setea de după-amiază seamănă cu foamea.",
+  "Gustarea de după-amiază ține foamea de seară în frâu: un fruct sau brânză de vaci.",
+  "Mai sunt câteva ore până la cină. Ce ai mâncat azi contează deja.",
+  "Cina de diseară: jumătate din farfurie salată, un sfert carne, un sfert garnitură.",
+  "Dacă ai sărit caserola, o gustare cu proteine acum te scapă de foamea de la 22:00.",
+  "Ai mâncat caserola? Bifeaz-o în aplicație: fiecare bifă e o zi mai aproape.",
+  "Zece minute de mers după muncă scad pofta de dulce de seară.",
+  "Ziua ta merge bine dacă ajungi la cină flămând, nu lihnit. Ia o gustare dacă e nevoie.",
+  "Pune deoparte caserola de mâine când pui cina în farfurii.",
+  "Uleiul la cina de diseară: o lingură la toată oala."
+ ],
+ "21": [
+  "21:00. Bucătăria e închisă. Ceai, dinți, odihnă.",
+  "Ai terminat ziua. Orice a fost, mâine e o zi nouă.",
+  "Dacă vine pofta acum, deschide aplicația și apasă „Am poftă”.",
+  "Bucătăria s-a închis. Pofta de acum e din obișnuință și trece în 10–20 de minute.",
+  "Peria de dinți e semnalul: s-a terminat mâncatul pe azi.",
+  "Notează-ți greutatea mâine dimineață, înainte de cafea.",
+  "Somnul bun scade poftele de mâine. Telefonul jos cu 30 de minute înainte de culcare.",
+  "O zi bună în plus. Așa se construiește rezultatul: una câte una.",
+  "Foamea de seară e „programată”. Fiecare seară în care nu cedezi o face mai slabă.",
+  "Mulțumește-ți pentru ziua de azi. Ai făcut ce ai putut, și asta contează."
+ ]
+}

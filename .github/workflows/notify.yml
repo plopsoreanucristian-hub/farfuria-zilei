@@ -1,0 +1,26 @@
+name: Notificări
+on:
+  schedule:
+    # 12:00, 16:00 și 21:00 ora României (UTC+2 iarna, UTC+3 vara); scriptul verifică ora locală
+    - cron: "0 9,10,13,14,18,19 * * *"
+  workflow_dispatch:
+    inputs:
+      slot:
+        description: "Test: 12, 16 sau 21"
+        required: false
+        default: "12"
+jobs:
+  trimite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pywebpush>=2,<3"
+      - run: python scripts/notify.py
+        env:
+          SLOT: ${{ github.event.inputs.slot }}
+          PUSH_CODES: ${{ secrets.PUSH_CODES }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
+          VAPID_SUB: ${{ vars.VAPID_SUB }}

@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Farfuria zilei</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#c8372d">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Farfuria"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cald, de bucătărie de familie, fără vină; un prieten care ține socoteala.
+   IDEA: farfuria zilei, un inel care se umple masă cu masă, ca o farfurie pusă pe masă seara.
+   PICTURE: inelul de calorii cu segmente pe mese, mare, în capul ecranului Azi.
+   COLOUR and TYPE: alb sau noapte caldă; roșu de ardei dominant, galben de mămăligă suport, vânăt accent. Rubik + Inter.
+   LAYOUT: o coloană de telefon, max 560px, navigare jos cu 4 file. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#18120f);--card:light-dark(#f7f3f0,#241b17);--ink:light-dark(#221a16,#f4ece6);--mute:light-dark(#6d5f57,#b5a69c);--red:light-dark(#c8372d,#ff6b5b);--yel:light-dark(#e9a91f,#f2b632);--plum:light-dark(#5b2d73,#c79be0);--line:light-dark(#e6ddd6,#3a2d27);--ok:light-dark(#2f7d4a,#6fd08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px 120px}
+video{width:100%;border-radius:14px;background:#000;max-height:50vh;object-fit:cover}.res button{display:flex;width:100%;text-align:left;gap:8px;align-items:center;height:auto;padding:10px 12px;margin-top:6px}.res small{color:var(--mute)}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:30px}h2{font-size:21px;margin:26px 0 10px}h3{font-size:17px}
+.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.ghost{background:none;border:none;color:var(--red);padding:0 6px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:96px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
+.plate{position:relative;aspect-ratio:1}.plate svg{width:100%;height:100%;display:block}
+.plate .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.big{font:700 clamp(30px,9vw,44px)/1 Rubik,sans-serif}
+.meal{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.meal:first-child{border-top:0}
+.tick{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:20px;padding:0;background:var(--bg)}
+.tick.da{background:var(--ok);border-color:var(--ok);color:#fff}.tick.nu{color:var(--mute)}
+.kc{white-space:nowrap;font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.banner{border-radius:18px;padding:16px;margin:12px 0;background:var(--plum);color:#fff}
+.banner.warn{background:var(--yel);color:#221a16}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days span{width:18px;height:18px;border-radius:50%;background:var(--line)}.days .g{background:var(--ok)}.days .t{outline:2px solid var(--red)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav a{min-height:58px;display:grid;place-content:center;text-align:center;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}
+nav a.on{color:var(--red)}nav svg{width:24px;height:24px;margin:0 auto 2px;display:block}
+#craveBtn{position:fixed;right:16px;bottom:78px;z-index:6;background:var(--plum);border-color:var(--plum);color:#fff;border-radius:99px;box-shadow:0 6px 18px #0004}
+.modal{position:fixed;inset:0;background:#0008;z-index:10;display:grid;align-items:end}
+.sheet{background:var(--bg);border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;max-width:560px;width:100%;margin:0 auto}
+.opts{display:grid;gap:8px;margin-top:12px}.opts button{text-align:left;padding:10px 14px;height:auto}
+.dish{padding:12px 0;border-top:1px solid var(--line)}.dish:first-child{border-top:0;padding-top:0}.dish summary{cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px;list-style:none}
+.dish ul{margin:6px 0;padding-left:20px}
+.fig{position:relative;height:240px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.tabs button{flex:none;min-height:38px;font-size:14px}.tabs .on{background:var(--ink);color:var(--bg)}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{display:inline-flex;align-items:center;margin:0;padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer;min-height:40px}.chips input{position:absolute;opacity:0;width:1px;height:1px}.chips label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink)}.chips label:has(input:focus-visible){outline:3px solid var(--yel)}
+.no label:has(input:checked){background:var(--red);border-color:var(--red);color:#fff}
+.rec ol{padding-left:22px;margin:6px 0}.rec li{margin:4px 0}.step{font-size:20px;line-height:1.45;margin:14px 0 18px}
+.shop label{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px;margin:0;padding:8px 0;border-top:1px solid var(--line)}.shop input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px}.shop label:has(input:checked){color:var(--mute);text-decoration:line-through}
+.timer{font:700 56px/1 Rubik,sans-serif;text-align:center;margin:16px 0}
+.week td,.week th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}.week{width:100%;border-collapse:collapse}
+.week select{min-height:40px;padding:4px 8px;font-size:15px}
+@media(prefers-reduced-motion:no-preference){.seg{transition:stroke-dasharray .5s}}
+</style></head><body>
+<main id="app"><h1>Farfuria zilei</h1><p class="mute">Se încarcă…</p></main>
+<button id="craveBtn" hidden>Am poftă</button>
+<nav id="nav" hidden>
+<a href="#azi" data-v="azi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Azi</a>
+<a href="#mancaruri" data-v="mancaruri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11h16a8 8 0 0 1-16 0zM8 4v4M12 3v5M16 4v4"/></svg>Cine</a>
+<a href="#progres" data-v="progres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></svg>Progres</a>
+<a href="#profil" data-v="profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profil</a>
+</nav>
+<div id="modal"></div>
+<script id="dishes" type="application/json">{
+ "sursa": "Lista de mâncăruri aprobate de familia lui Cristian, adaptată după principiile din cele 9 cărți",
+ "nota": "Caloriile sunt estimări aproximative pentru o porție, nu valori măsurate.",
+ "mancaruri": [
+  {
+   "id": "mancare-cartofi-pui",
+   "nume": "Mâncare de cartofi cu pui (sau porc)",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 550,
+   "kcal_adaptat_estimat": 400,
+   "portie": "350 g (din care ~120–150 g carne)",
+   "modificari": [
+    "Pui fără piele (piept sau pulpă dezosată); dacă e porc, pulpă sau cotlet, nu ceafă/costiță",
+    "Maxim 1 lingură de ulei la toată oala (4 porții)",
+    "Mai multă ceapă, morcov, ardei; cartofii cam 1/3 din oală, nu jumătate",
+    "Pâinea: maxim 1 felie, sau deloc"
+   ],
+   "completare": "Salată de varză sau murături",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 45,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "pui",
+     "porc",
+     "cartofi",
+     "ceapa",
+     "morcov",
+     "ardei",
+     "rosii"
+    ],
+    "ingrediente": [
+     "600 g pulpe de pui dezosate fără piele (sau piept; sau pulpă de porc)",
+     "800 g cartofi",
+     "2 cepe",
+     "2 morcovi",
+     "1 ardei roșu",
+     "2 linguri pastă de tomate",
+     "1 lingură ulei",
+     "1 foaie de dafin, boia, cimbru, sare, piper",
+     "pătrunjel verde"
+    ],
+    "pasi": [
+     "Taie carnea cuburi, ceapa, morcovii și ardeiul mărunt, cartofii cuburi mari.",
+     "În oală pune 1 lingură de ulei și ceapa cu 2–3 linguri de apă. Călește 5 min: apa ține locul uleiului în plus.",
+     "Adaugă carnea și las-o 5 min, amestecând, până se albește.",
+     "Pune morcovul, ardeiul, pasta de tomate, boiaua și dafinul. Amestecă 2 min.",
+     "Adaugă cartofii și apă cât să-i acopere pe jumătate. Fierbe cu capac la foc mic 25 min, până se înmoaie cartofii.",
+     "Gustă de sare, pune cimbrul și pătrunjelul."
+    ],
+    "sfat": "Se păstrează 3 zile în frigider: e perfectă pentru caserolă.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "mancare-mazare-pui",
+   "nume": "Mâncare de mazăre cu pui (sau porc)",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 500,
+   "kcal_adaptat_estimat": 380,
+   "portie": "350 g (~120–150 g carne)",
+   "modificari": [
+    "E deja una dintre cele mai bune mese din listă: mazărea are fibre și proteine",
+    "Pui fără piele, 1 lingură de ulei la oală",
+    "Fără rântaș cu făină; îngroașă cu puțină mazăre pasată",
+    "Mărar din belșug, 1 felie de pâine maxim"
+   ],
+   "completare": "Salată de roșii și castraveți",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 35,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "pui",
+     "porc",
+     "mazare",
+     "ceapa",
+     "morcov",
+     "rosii"
+    ],
+    "ingrediente": [
+     "600 g piept sau pulpe de pui fără piele (sau porc slab)",
+     "900 g mazăre congelată",
+     "2 cepe",
+     "1 morcov",
+     "400 g roșii tocate din conservă",
+     "1 lingură ulei",
+     "mărar, sare, piper"
+    ],
+    "pasi": [
+     "Taie carnea cuburi, ceapa mărunt, morcovul rondele.",
+     "Călește ceapa în 1 lingură ulei + 2–3 linguri apă, 5 min.",
+     "Adaugă carnea, 5 min.",
+     "Pune morcovul, mazărea direct congelată și roșiile. Adaugă un pahar de apă.",
+     "Fierbe cu capac la foc mic 20 min. Fără rântaș: dacă vrei sos mai gros, pasează 2 linguri de mazăre și pune-le înapoi.",
+     "Sare, piper, mult mărar la final."
+    ],
+    "sfat": "Una dintre cele mai rapide mâncări gătite: mazărea congelată nu cere nicio pregătire.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "cartofi-prajiti",
+   "nume": "Cartofi prăjiți",
+   "masa": "garnitură",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 550,
+   "kcal_adaptat_estimat": 220,
+   "portie": "200 g (gătiți)",
+   "modificari": [
+    "La air fryer cu 1 linguriță de ulei și boia, în loc de baia de ulei (~220 vs ~550 kcal)",
+    "Ca garnitură lângă o carne slabă, nu ca fel principal",
+    "Varianta clasică, prăjită în ulei: o dată pe săptămână sau mai rar"
+   ],
+   "completare": "Salată mare + proteină slabă",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 35,
+    "dificultate": 1,
+    "aparate": [
+     "airfryer"
+    ],
+    "ingrediente_tag": [
+     "cartofi"
+    ],
+    "ingrediente": [
+     "800 g cartofi",
+     "1 lingură ulei (pentru toți cartofii)",
+     "boia dulce, sare"
+    ],
+    "pasi": [
+     "Taie cartofii bețe egale, ca să se gătească la fel.",
+     "Ține-i 20 min în apă rece: ies mai crocanți. Apoi usucă-i foarte bine cu un prosop.",
+     "Amestecă-i într-un bol cu uleiul și boiaua.",
+     "Air fryer la 200°C, 20 min, într-un singur strat. Scutură coșul la jumătate.",
+     "Sarea la final, după ce ies."
+    ],
+    "sfat": "Nu umple coșul: în două tranșe ies crocanți, într-una ies fierți.",
+    "alternativa": "Fără air fryer: cuptor la 220°C, pe hârtie de copt, 30–35 min, întorși o dată."
+   }
+  },
+  {
+   "id": "snitel",
+   "nume": "Șnițele (pui sau curcan)",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 500,
+   "kcal_adaptat_estimat": 320,
+   "portie": "150 g carne (1 șnițel mediu)",
+   "modificari": [
+    "La air fryer sau la cuptor cu spray de ulei, nu prăjite în ulei (economie ~150–200 kcal)",
+    "Pane: ou + pesmet sau fulgi de porumb zdrobiți; fără strat dublu",
+    "Piept de pui sau curcan, bătut subțire"
+   ],
+   "completare": "Piure light sau salată de cartofi cu iaurt + salată verde",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 30,
+    "dificultate": 1,
+    "aparate": [
+     "airfryer"
+    ],
+    "ingrediente_tag": [
+     "pui",
+     "curcan",
+     "oua",
+     "gluten"
+    ],
+    "ingrediente": [
+     "4 bucăți de piept de pui sau curcan (~600 g)",
+     "2 ouă",
+     "80 g pesmet (sau fulgi de porumb neîndulciți, zdrobiți)",
+     "sare, piper, usturoi praf",
+     "spray de ulei"
+    ],
+    "pasi": [
+     "Pune carnea între două folii și bate-o până are ~1 cm. Se gătește uniform și rapid.",
+     "Condimentează cu sare, piper, usturoi.",
+     "Trece fiecare bucată prin ou bătut, apoi prin pesmet. Un singur strat.",
+     "Pulverizează puțin ulei pe ambele părți.",
+     "Air fryer la 190°C, 13 min, întoarse la jumătate. Gata când interiorul nu mai e roz."
+    ],
+    "sfat": "Pentru copii, fâșii de șnițel („crispy”): aceeași rețetă, 9–10 min.",
+    "alternativa": "Fără air fryer: cuptor la 210°C, pe grătarul cuptorului peste o tavă, 20 min."
+   }
+  },
+  {
+   "id": "pulpe-air-fryer",
+   "nume": "Pulpe de pui la air fryer",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 450,
+   "kcal_adaptat_estimat": 320,
+   "portie": "1 pulpă întreagă mare sau 2 inferioare",
+   "modificari": [
+    "Fără piele sau, dacă pielea rămâne, o pulpă mai mică (pielea are ~1/3 din calorii)",
+    "Condimente uscate și usturoi în loc de marinadă cu ulei/miere"
+   ],
+   "completare": "Legume la air fryer (dovlecel, ardei, ceapă) + o garnitură mică",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 35,
+    "dificultate": 1,
+    "aparate": [
+     "airfryer"
+    ],
+    "ingrediente_tag": [
+     "pui"
+    ],
+    "ingrediente": [
+     "4 pulpe întregi sau 8 pulpe inferioare",
+     "3 căței de usturoi",
+     "boia afumată, cimbru, sare, piper",
+     "1 linguriță ulei"
+    ],
+    "pasi": [
+     "Scoate pielea de pe pulpe (pentru porția ta; copiii pot să o păstreze).",
+     "Freacă pulpele cu ulei, usturoi pisat și condimente.",
+     "Air fryer la 190°C, 25 min, întoarse la jumătate.",
+     "Verifică lângă os: zeama trebuie să fie limpede, nu roz. Dacă nu, încă 5 min.",
+     "În timp ce se odihnesc carnea, pune legumele tăiate (dovlecel, ardei, ceapă) la 200°C 12 min."
+    ],
+    "sfat": "Marinate de dimineață, seara doar le pui în aparat.",
+    "alternativa": "Fără air fryer: cuptor la 200°C, 40–45 min."
+   }
+  },
+  {
+   "id": "pulpe-frigarui-gratar",
+   "nume": "Pulpe de pui / frigărui la grătar",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 450,
+   "kcal_adaptat_estimat": 320,
+   "portie": "200 g frigărui (cu legume)",
+   "modificari": [
+    "Frigărui din pulpă dezosată fără piele sau piept",
+    "Legume între bucățile de carne (ardei, ceapă, ciuperci)",
+    "Muștar sau sos de iaurt cu usturoi în loc de maioneză"
+   ],
+   "completare": "Salată mare; garnitură mică de cartofi sau orez",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 20,
+    "timp_total": 45,
+    "dificultate": 1,
+    "aparate": [
+     "gratar"
+    ],
+    "ingrediente_tag": [
+     "pui",
+     "ardei",
+     "ceapa",
+     "ciuperci",
+     "lactate"
+    ],
+    "ingrediente": [
+     "700 g pulpe de pui dezosate fără piele",
+     "2 ardei",
+     "2 cepe roșii",
+     "200 g ciuperci",
+     "Marinată: 150 g iaurt, 2 căței usturoi, boia, cimbru, zeamă de la ½ lămâie, sare",
+     "Sos: 150 g iaurt grecesc, 1 cățel de usturoi, mărar"
+    ],
+    "pasi": [
+     "Taie carnea cuburi de 3 cm și pune-o în marinata de iaurt. Minim 30 min, ideal de dimineață.",
+     "Taie ardeii și ceapa bucăți, ciupercile întregi.",
+     "Înșiră pe bețe: carne, legumă, carne. Bețele de lemn ține-le înainte 20 min în apă.",
+     "Grătar încins, 12–15 min, întoarse des.",
+     "Sosul: iaurt grecesc + usturoi pisat + mărar + sare."
+    ],
+    "sfat": "Marinata de iaurt face carnea fragedă și nu are calorii aproape deloc.",
+    "alternativa": "Fără grătar: air fryer la 200°C, 14 min, sau tigaie-grill."
+   }
+  },
+  {
+   "id": "carne-air-fryer-gratar",
+   "nume": "Cărnuri la air fryer / grătar",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 450,
+   "kcal_adaptat_estimat": 300,
+   "portie": "150 g gătit (cât palma)",
+   "modificari": [
+    "Alege: piept, pulpă fără piele, cotlet sau mușchi de porc",
+    "Ceafa, costița și cârnații: rar (o ceafă de 150 g are ~400 kcal, un cotlet ~250)",
+    "Mici: maxim 2–3 bucăți, ocazional"
+   ],
+   "completare": "Jumătate farfurie salată/legume + garnitură cât pumnul",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 25,
+    "dificultate": 1,
+    "aparate": [
+     "airfryer",
+     "gratar"
+    ],
+    "ingrediente_tag": [
+     "porc",
+     "pui"
+    ],
+    "ingrediente": [
+     "4 cotlete sau 600 g mușchi de porc (sau piept de pui)",
+     "1 lingură muștar",
+     "2 căței de usturoi",
+     "cimbru, sare, piper"
+    ],
+    "pasi": [
+     "Scoate carnea din frigider cu 20 min înainte.",
+     "Unge-o cu muștar, usturoi pisat și condimente.",
+     "Grătar: 4 min pe o parte, 3–4 pe cealaltă. Air fryer: 200°C, 10–12 min.",
+     "Las-o 5 min pe o farfurie acoperită înainte de tăiat: rămâne zemoasă."
+    ],
+    "sfat": "Porcul e gata la 63°C în interior: un termometru de bucătărie (~30 lei) elimină ghicitul.",
+    "alternativa": "Fără aparate: tigaie-grill încinsă, aceiași timpi ca la grătar."
+   }
+  },
+  {
+   "id": "ardei-umpluti",
+   "nume": "Ardei umpluți",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 550,
+   "kcal_adaptat_estimat": 400,
+   "portie": "2 ardei medii + sos",
+   "modificari": [
+    "Carne tocată mai slabă (mix pui + porc slab)",
+    "Mai puțin orez, mai multă ceapă și morcov ras în umplutură",
+    "Smântână: 1 lingură de 12% în loc de 3 linguri de 20%"
+   ],
+   "completare": "Fără pâine; eventual 1 felie mică",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 30,
+    "timp_total": 90,
+    "dificultate": 2,
+    "aparate": [],
+    "ingrediente_tag": [
+     "porc",
+     "pui",
+     "orez",
+     "ceapa",
+     "morcov",
+     "ardei",
+     "rosii",
+     "oua",
+     "lactate"
+    ],
+    "ingrediente": [
+     "8 ardei",
+     "500 g carne tocată slabă (pui + porc)",
+     "80 g orez",
+     "1 ceapă",
+     "1 morcov ras",
+     "1 ou",
+     "mărar, pătrunjel, sare, piper",
+     "500 ml suc de roșii",
+     "smântână 12% la servire"
+    ],
+    "pasi": [
+     "Taie capacele ardeilor și scoate semințele.",
+     "Călește ceapa tocată 3 min în 2 linguri de apă.",
+     "Amestecă bine carnea, orezul spălat, ceapa, morcovul, oul, verdeața și condimentele.",
+     "Umple ardeii fără să îndeși: orezul crește.",
+     "Așază-i în oală, toarnă sucul de roșii și apă până la ¾ din înălțimea lor.",
+     "Fierbe la foc mic cu capac 55–60 min (sau la cuptor, 180°C, 60 min)."
+    ],
+    "sfat": "Fă dublă cantitate și congelează jumătate: o cină de luni gata din weekend.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "sarmale",
+   "nume": "Sarmale",
+   "masa": "prânz/cină",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 700,
+   "kcal_adaptat_estimat": 450,
+   "portie": "4–5 sarmale mici",
+   "modificari": [
+    "Carne mai slabă, mai puțin orez, mai multă ceapă",
+    "Afumătura doar pentru gust, nu bucăți mari în farfurie",
+    "1 lingură de smântână 12%; mămăligă cât un pumn (100–150 g) sau deloc"
+   ],
+   "completare": "Murături sau varză din oală, din belșug",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 6,
+    "timp_activ": 60,
+    "timp_total": 180,
+    "dificultate": 3,
+    "aparate": [],
+    "ingrediente_tag": [
+     "porc",
+     "varza",
+     "orez",
+     "ceapa",
+     "rosii"
+    ],
+    "ingrediente": [
+     "1 varză murată (sau foi de varză), ~30 de sarmale",
+     "700 g carne tocată de porc slabă (sau mix cu pui)",
+     "100 g orez",
+     "2 cepe",
+     "2 linguri pastă de tomate",
+     "50 g afumătură feliată (doar pentru gust)",
+     "1 lingură ulei",
+     "cimbru, piper, sare"
+    ],
+    "pasi": [
+     "Dacă foile sunt foarte sărate, ține-le 30 min în apă rece.",
+     "Călește ceapa în 1 lingură ulei, apoi amestec-o cu carnea, orezul și condimentele.",
+     "Pune câte o lingură de compoziție pe fiecare foaie și rulează strâns, cu capetele băgate înăuntru. Sarmalele mici = porții mai ușor de controlat.",
+     "Toacă varza rămasă. Pune jumătate pe fundul oalei, apoi sarmalele, afumătura printre ele și restul de varză.",
+     "Pune apă cu pasta de tomate cât să le acopere și cimbru.",
+     "Fierbe foarte încet 2 h 30 min, sau la cuptor 160°C, 3 h."
+    ],
+    "sfat": "Mâncare de weekend. Se congelează foarte bine în porții de 4–5 sarmale.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "varza-carne-afumatura",
+   "nume": "Varză cu carne și afumătură",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 600,
+   "kcal_adaptat_estimat": 380,
+   "portie": "350 g (~120 g carne)",
+   "modificari": [
+    "Afumătura doar pentru aromă (~50 g la toată oala)",
+    "Carne slabă (pulpă de porc sau pui); varza e aliatul tău: multă și sățioasă",
+    "1 lingură de ulei la oală"
+   ],
+   "completare": "Mămăligă cât un pumn",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 20,
+    "timp_total": 70,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "porc",
+     "pui",
+     "varza",
+     "ceapa",
+     "rosii"
+    ],
+    "ingrediente": [
+     "1,5 kg varză albă (sau murată)",
+     "500 g pulpă de porc sau pui, cuburi",
+     "50 g afumătură",
+     "1 ceapă",
+     "2 linguri pastă de tomate",
+     "1 lingură ulei",
+     "dafin, cimbru, piper, boia"
+    ],
+    "pasi": [
+     "Rumenește carnea, afumătura și ceapa în 1 lingură de ulei, 8 min.",
+     "Toacă varza fideluță.",
+     "Pune varza peste carne, cu pasta de tomate, condimentele și 200 ml apă.",
+     "Fierbe 30–40 min cu capac, amestecând din când în când. Sau dă tava la cuptor la 180°C, 60 min.",
+     "Gustă: la varza murată nu mai pune sare."
+    ],
+    "sfat": "Varza e cea mai sățioasă legumă din listă: pune-ți mai multă varză și mai puțină carne.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "tocanita",
+   "nume": "Tocănițe de pui sau porc",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 550,
+   "kcal_adaptat_estimat": 380,
+   "portie": "350 g tocăniță (~150 g carne)",
+   "modificari": [
+    "1 lingură de ulei la oală, fără rântaș",
+    "Dublezi legumele: ardei, ceapă, ciuperci, roșii",
+    "Pui fără piele; porc din pulpă, nu din ceafă"
+   ],
+   "completare": "Mămăligă sau orez cât pumnul (~150 g) + murături",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 45,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "pui",
+     "porc",
+     "ceapa",
+     "ardei",
+     "ciuperci",
+     "rosii"
+    ],
+    "ingrediente": [
+     "700 g pulpe de pui dezosate (sau pulpă de porc)",
+     "3 cepe",
+     "2 ardei",
+     "250 g ciuperci",
+     "400 g roșii tocate",
+     "4 căței de usturoi",
+     "1 lingură ulei",
+     "boia, dafin, cimbru, sare"
+    ],
+    "pasi": [
+     "Taie carnea cuburi, ceapa, ardeii și ciupercile.",
+     "Ceapa și carnea în 1 lingură de ulei, 6–7 min.",
+     "Adaugă ardeii și ciupercile, 5 min.",
+     "Pune roșiile, boiaua, dafinul și un pahar de apă.",
+     "Fierbe cu capac: pui 25 min, porc 45 min.",
+     "Usturoiul pisat și cimbrul la final."
+    ],
+    "sfat": "Cu cât mai multe legume, cu atât porția ta e mai mare la aceleași calorii.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "omleta",
+   "nume": "Omletă",
+   "masa": "mic dejun/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 400,
+   "kcal_adaptat_estimat": 250,
+   "portie": "2 ouă + 1 albuș + legume",
+   "modificari": [
+    "1 linguriță de ulei sau unt, nu mai mult",
+    "Legume în omletă: ardei, roșii, ceapă verde, spanac, ciuperci",
+    "Brânză: 30 g (o felie), nu 100 g; fără bacon/salam sau puțin"
+   ],
+   "completare": "1 felie de pâine integrală + roșii",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 2,
+    "timp_activ": 5,
+    "timp_total": 12,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "oua",
+     "lactate",
+     "ardei",
+     "rosii",
+     "ciuperci"
+    ],
+    "ingrediente": [
+     "5 ouă + 2 albușuri",
+     "1 ardei, 2 roșii, 3 fire ceapă verde, câteva ciuperci",
+     "60 g brânză",
+     "2 lingurițe ulei, sare"
+    ],
+    "pasi": [
+     "Taie legumele mărunt și călește-le 3 min în ulei.",
+     "Bate ouăle cu sare.",
+     "Toarnă-le peste legume, foc mic, cu capac, 4–5 min.",
+     "Presară brânza, pliază și servește."
+    ],
+    "sfat": "Cina de 12 minute pentru serile fără timp.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "oua-ochi",
+   "nume": "Ouă ochi",
+   "masa": "mic dejun/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 350,
+   "kcal_adaptat_estimat": 200,
+   "portie": "2 ouă",
+   "modificari": [
+    "Tigaie antiaderentă, 1 linguriță de ulei (sau ouă poșate/fierte)",
+    "Fără să le înmoi pâinea în ulei"
+   ],
+   "completare": "Salată de roșii-castraveți, 1 felie de pâine",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 2,
+    "timp_total": 6,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "oua"
+    ],
+    "ingrediente": [
+     "8 ouă",
+     "1 linguriță ulei",
+     "sare, piper"
+    ],
+    "pasi": [
+     "Tigaie antiaderentă la foc mediu-mic, cu ulei puțin, întins cu un șervețel.",
+     "Sparge ouăle și pune capac 3 min: albușul se face și gălbenușul rămâne moale.",
+     "Sare și piper în farfurie."
+    ],
+    "sfat": "Focul mic e secretul: albușul nu se face sticlos și ars pe margini.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "cereale",
+   "nume": "Cereale cu lapte sau iaurt",
+   "masa": "mic dejun",
+   "categorie": "moderat",
+   "kcal_original_estimat": 450,
+   "kcal_adaptat_estimat": 300,
+   "portie": "40 g cereale + 200 ml lapte 1,5% sau 150 g iaurt",
+   "modificari": [
+    "Doar cereale fără zahăr: fulgi de ovăz, fulgi de porumb simpli; nu cele glazurate sau cu ciocolată",
+    "Cântărește cerealele o dată, ca să vezi cât înseamnă 40 g în bolul tău",
+    "Iaurt grecesc în loc de lapte = de 2–3 ori mai multe proteine, ține de foame mai mult"
+   ],
+   "completare": "Un fruct sau o mână de fructe de pădure",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 1,
+    "timp_activ": 2,
+    "timp_total": 2,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "lactate",
+     "gluten"
+    ],
+    "ingrediente": [
+     "40 g fulgi de ovăz sau cereale fără zahăr",
+     "200 ml lapte 1,5% sau 150 g iaurt grecesc",
+     "o mână de fructe"
+    ],
+    "pasi": [
+     "Cântărește o dată 40 g ca să vezi cât e în bolul tău.",
+     "Varianta de seara pentru dimineață (overnight oats): 40 g fulgi de ovăz + 150 g iaurt + 50 ml lapte + fructe într-un borcan, la frigider peste noapte."
+    ],
+    "sfat": "Borcanul de seară e micul dejun gata de luat la muncă.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "mamaliga-branza-smantana",
+   "nume": "Mămăligă cu brânză și smântână",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 750,
+   "kcal_adaptat_estimat": 380,
+   "portie": "200 g mămăligă + 50 g brânză + 2 linguri smântână 12%",
+   "modificari": [
+    "Porție de mămăligă cât 2 pumni, nu cât farfuria",
+    "Telemea sau brânză de vaci; 50 g în loc de 100+ g de brânză grasă",
+    "Un ou ochi deasupra = mai multe proteine, sățios"
+   ],
+   "completare": "Castraveți, roșii sau murături",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 5,
+    "timp_total": 25,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "porumb",
+     "lactate",
+     "oua"
+    ],
+    "ingrediente": [
+     "200 g mălai",
+     "1 l apă, sare",
+     "200 g telemea sau brânză de vaci",
+     "4 linguri smântână 12%",
+     "4 ouă (opțional)"
+    ],
+    "pasi": [
+     "Pune apa cu sare la fiert.",
+     "Când clocotește, presară mălaiul în ploaie, amestecând continuu.",
+     "Foc mic 15–20 min, amestecând des, până se desprinde de pe pereți.",
+     "Fă ouăle ochi (opțional).",
+     "Pune-ți porția: mămăligă cât 2 pumni, 50 g brânză, 2 linguri smântână."
+    ],
+    "sfat": "Oul ochi deasupra transformă mămăliga într-o masă care ține de foame până la culcare.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "pui-lipicios",
+   "nume": "Pui lipicios",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 750,
+   "kcal_adaptat_estimat": 500,
+   "portie": "150 g pui + 150 g orez + legume",
+   "modificari": [
+    "Puiul la air fryer, nu prăjit în ulei",
+    "Miere/zahăr în sos: la jumătate",
+    "Mai mult sos de soia, usturoi, ghimbir pentru gust"
+   ],
+   "completare": "Broccoli sau fasole verde, jumătate din farfurie",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 30,
+    "dificultate": 2,
+    "aparate": [
+     "airfryer"
+    ],
+    "ingrediente_tag": [
+     "pui",
+     "orez",
+     "gluten"
+    ],
+    "ingrediente": [
+     "600 g piept sau pulpă de pui, cuburi",
+     "1 lingură amidon de porumb",
+     "3 linguri sos de soia",
+     "1 lingură miere (jumătate față de rețeta obișnuită)",
+     "2 căței de usturoi, 1 linguriță ghimbir ras",
+     "1 linguriță oțet de mere sau zeamă de lămâie",
+     "susan",
+     "Garnitură: orez + broccoli"
+    ],
+    "pasi": [
+     "Pune orezul la fiert (vezi rețeta de orez).",
+     "Amestecă puiul cu amidonul și puțină sare. Air fryer la 200°C, 12–14 min, scuturat o dată.",
+     "Sosul: soia, miere, usturoi, ghimbir, oțet și 3 linguri de apă într-o tigaie. Fierbe 2 min până se îngroașă.",
+     "Pune broccoli la fiert 4 min în apă cu sare.",
+     "Întoarce puiul în sos, presară susan."
+    ],
+    "sfat": "Gustul vine din usturoi și ghimbir, nu din miere: nimeni nu observă jumătatea de miere lipsă.",
+    "alternativa": "Fără air fryer: tigaie antiaderentă cu 1 linguriță ulei, 8–10 min."
+   }
+  },
+  {
+   "id": "orez-fiert",
+   "nume": "Orez fiert (garnitură)",
+   "masa": "garnitură",
+   "categorie": "moderat",
+   "kcal_original_estimat": 300,
+   "kcal_adaptat_estimat": 190,
+   "portie": "150 g fiert (cât pumnul)",
+   "modificari": [
+    "Măsoară porția gătită, nu „o farfurie”",
+    "Gătit cu 1 linguriță de ulei, nu mai mult"
+   ],
+   "completare": "Legume pentru jumătate din farfurie",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 3,
+    "timp_total": 20,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "orez"
+    ],
+    "ingrediente": [
+     "300 g orez",
+     "600 ml apă",
+     "1 linguriță ulei, sare"
+    ],
+    "pasi": [
+     "Clătește orezul până apa iese limpede.",
+     "Pune-l în apă cu sare și ulei. Când fierbe, foc minim, capac.",
+     "12–15 min, fără să ridici capacul.",
+     "Ia-l de pe foc și lasă-l 5 min acoperit."
+    ],
+    "sfat": "Un pumn de orez fiert (~150 g) e porția ta de garnitură.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "ficatei",
+   "nume": "Ficăței de pui",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 450,
+   "kcal_adaptat_estimat": 280,
+   "portie": "150 g",
+   "modificari": [
+    "Tigaie cu 1 lingură de ulei, mai multă ceapă",
+    "Foarte proteici și cu mult fier; o dată pe săptămână e destul (mult vitamina A)"
+   ],
+   "completare": "Salată + piure light sau mămăligă mică",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 20,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "ficat",
+     "ceapa"
+    ],
+    "ingrediente": [
+     "500 g ficăței de pui",
+     "2 cepe",
+     "1 lingură ulei",
+     "cimbru, sare, piper"
+    ],
+    "pasi": [
+     "Curăță ficățeii de pelicule și usucă-i cu un prosop.",
+     "Ceapa feliată în ulei, 5 min.",
+     "Adaugă ficățeii: 3–4 min pe o parte, 2–3 pe cealaltă.",
+     "Sarea doar la final: pusă la început îi face tari.",
+     "Un strop de apă, capac 2 min."
+    ],
+    "sfat": "Gata când sunt rozalii foarte puțin în mijloc. Mai mult de atât se întăresc.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "lasagna",
+   "nume": "Lasagna",
+   "masa": "prânz/cină",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 700,
+   "kcal_adaptat_estimat": 450,
+   "portie": "1/8 dintr-o tavă mare",
+   "modificari": [
+    "Carne tocată slabă și mai puțină; adaugă dovlecel, spanac, ciuperci în sos",
+    "Bechamel cu lapte 1,5% sau ricotta în loc de unt + smântână",
+    "Cașcaval doar un strat subțire deasupra"
+   ],
+   "completare": "Salată verde mare",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 8,
+    "timp_activ": 40,
+    "timp_total": 90,
+    "dificultate": 2,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "vita",
+     "porc",
+     "gluten",
+     "lactate",
+     "rosii",
+     "ceapa"
+    ],
+    "ingrediente": [
+     "12 foi de lasagna",
+     "500 g carne tocată slabă",
+     "1 ceapă, 2 căței de usturoi",
+     "1 dovlecel ras, 200 g spanac (opțional)",
+     "700 ml passata de roșii, oregano, busuioc",
+     "Bechamel light: 500 ml lapte 1,5%, 30 g amidon de porumb, nucșoară, sare",
+     "60 g mozzarella sau cașcaval"
+    ],
+    "pasi": [
+     "Sosul: ceapa și carnea 8 min, apoi dovlecelul, usturoiul, passata și condimentele. Fierbe 20 min.",
+     "Bechamel: amestecă amidonul în laptele rece, apoi fierbe amestecând 3–4 min până se îngroașă. Sare, nucșoară.",
+     "Straturi în tavă: sos, foi, bechamel. Repetă de 3 ori, cu sos deasupra.",
+     "Cașcavalul doar un strat subțire deasupra.",
+     "Cuptor 180°C, 40 min (primele 20 acoperită cu folie).",
+     "Las-o 10 min înainte de tăiat. Taie din prima 8 porții egale."
+    ],
+    "sfat": "Bechamelul cu amidon în loc de unt și făină taie cam 300 kcal din tavă.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "cartofi-cuptor-branza",
+   "nume": "Cartofi la cuptor cu brânză",
+   "masa": "garnitură",
+   "categorie": "moderat",
+   "kcal_original_estimat": 500,
+   "kcal_adaptat_estimat": 250,
+   "portie": "200 g cartofi + 20–30 g brânză",
+   "modificari": [
+    "Ca garnitură, nu ca fel principal",
+    "Ulei pensulat, nu turnat; brânza doar presărată"
+   ],
+   "completare": "Carne slabă + salată",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 45,
+    "dificultate": 1,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "cartofi",
+     "lactate"
+    ],
+    "ingrediente": [
+     "1 kg cartofi",
+     "1 lingură ulei",
+     "100 g cașcaval ras sau telemea",
+     "2 căței de usturoi, rozmarin, sare"
+    ],
+    "pasi": [
+     "Taie cartofii sferturi sau felii groase.",
+     "Amestecă-i într-un bol cu uleiul, usturoiul și condimentele (bolul folosește mai puțin ulei decât turnatul în tavă).",
+     "Cuptor la 200°C, 35–40 min.",
+     "Brânza deasupra în ultimele 5 min."
+    ],
+    "sfat": "Garnitură, nu fel principal: lângă o carne slabă și o salată.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "orez-cu-lapte",
+   "nume": "Orez cu lapte",
+   "masa": "desert",
+   "categorie": "desert",
+   "kcal_original_estimat": 320,
+   "kcal_adaptat_estimat": 220,
+   "portie": "200 g (un bol mic)",
+   "modificari": [
+    "Lapte 1,5%",
+    "Zahăr la jumătate; scorțișoară și vanilie din belșug",
+    "Se face pe porții în boluri: nu mănânci din oală"
+   ],
+   "completare": "Desert sigur de seară",
+   "desert_seara": true,
+   "reteta": {
+    "portii": 6,
+    "timp_activ": 10,
+    "timp_total": 40,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "orez",
+     "lactate",
+     "zahar"
+    ],
+    "ingrediente": [
+     "150 g orez cu bob rotund",
+     "1 l lapte 1,5%",
+     "50 g zahăr (jumătate)",
+     "vanilie, coajă de lămâie, scorțișoară"
+    ],
+    "pasi": [
+     "Fierbe orezul 5 min în 200 ml apă.",
+     "Adaugă laptele și coaja de lămâie. Foc mic, 25–30 min, amestecând des să nu se prindă.",
+     "Zahărul și vanilia la final.",
+     "Împarte imediat în 6 boluri și pune scorțișoară. Porția fixă te scapă de mâncatul din oală."
+    ],
+    "sfat": "Se ține 3 zile în frigider: desertul pentru jumătate de săptămână.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "gofre",
+   "nume": "Gofre",
+   "masa": "desert/mic dejun",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 550,
+   "kcal_adaptat_estimat": 330,
+   "portie": "1 gofră + topping",
+   "modificari": [
+    "Aluat cu iaurt și jumătate făină de ovăz",
+    "Topping: iaurt grecesc + fructe în loc de ciocolată/frișcă"
+   ],
+   "completare": "Weekend, ca mic dejun",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 30,
+    "dificultate": 1,
+    "aparate": [
+     "aparat-gofre"
+    ],
+    "ingrediente_tag": [
+     "gluten",
+     "oua",
+     "lactate"
+    ],
+    "ingrediente": [
+     "150 g făină + 50 g fulgi de ovăz măcinați",
+     "2 ouă",
+     "250 g iaurt",
+     "100 ml lapte",
+     "1 linguriță praf de copt, 1 lingură zahăr, vanilie",
+     "Topping: iaurt grecesc + fructe"
+    ],
+    "pasi": [
+     "Amestecă ingredientele uscate, apoi pe cele lichide, doar cât să se unească.",
+     "Aparatul încins, uns cu puțin spray de ulei.",
+     "4–5 min fiecare gofră.",
+     "Servește cu iaurt grecesc și fructe în loc de ciocolată sau frișcă."
+    ],
+    "sfat": "Aluatul rămas se ține o zi în frigider.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "clatite",
+   "nume": "Clătite",
+   "masa": "desert/mic dejun",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 600,
+   "kcal_adaptat_estimat": 330,
+   "portie": "2 clătite subțiri",
+   "modificari": [
+    "Lapte 1,5%, fără zahăr în aluat",
+    "Umplutură: brânză dulce de vaci cu vanilie sau iaurt + fructe",
+    "Nutella/gem: 1 linguriță, nu 2 linguri (2 linguri de Nutella ≈ 200 kcal)"
+   ],
+   "completare": "Weekend",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 35,
+    "dificultate": 2,
+    "aparate": [],
+    "ingrediente_tag": [
+     "gluten",
+     "oua",
+     "lactate"
+    ],
+    "ingrediente": [
+     "2 ouă",
+     "250 ml lapte 1,5%",
+     "200 ml apă minerală",
+     "180 g făină, un praf de sare",
+     "Umplutură: 250 g brânză dulce de vaci, vanilie, coajă de lămâie, 1 lingură miere"
+    ],
+    "pasi": [
+     "Bate ouăle cu laptele, apoi adaugă făina treptat și la final apa minerală. Lasă aluatul 10 min.",
+     "Tigaie încinsă, unsă cu un șervețel cu ulei, doar la prima clătită.",
+     "Toarnă puțin aluat și rotește tigaia ca să-l întinzi subțire.",
+     "Întoarce când marginea se desprinde, încă 30 s.",
+     "Umple cu brânza amestecată cu vanilie, lămâie și miere."
+    ],
+    "sfat": "Prima clătită iese des urâtă, e normal: tigaia abia se încălzește.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "crema-zahar-ars",
+   "nume": "Cremă de zahăr ars",
+   "masa": "desert",
+   "categorie": "desert",
+   "kcal_original_estimat": 300,
+   "kcal_adaptat_estimat": 190,
+   "portie": "1 formă individuală (~130 g)",
+   "modificari": [
+    "Lapte 1,5%, mai puțin zahăr în cremă (caramelul rămâne)",
+    "Se face în forme individuale: porția e fixă"
+   ],
+   "completare": "Desert sigur de seară",
+   "desert_seara": true,
+   "reteta": {
+    "portii": 6,
+    "timp_activ": 20,
+    "timp_total": 60,
+    "dificultate": 2,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "oua",
+     "lactate",
+     "zahar"
+    ],
+    "ingrediente": [
+     "Caramel: 80 g zahăr",
+     "Cremă: 500 ml lapte 1,5%, 4 ouă, 40 g zahăr, vanilie"
+    ],
+    "pasi": [
+     "Topește zahărul într-o tigaie fără să amesteci, până devine chihlimbar. Toarnă-l repede în 6 forme.",
+     "Bate ouăle cu zahărul și vanilia fără să facă spumă.",
+     "Adaugă laptele încălzit, turnând încet și amestecând.",
+     "Strecoară crema prin sită în forme.",
+     "Pune formele într-o tavă cu apă fierbinte. Cuptor la 160°C, 40–45 min, până centrul tremură ușor.",
+     "Las-o la rece minimum 4 ore."
+    ],
+    "sfat": "Formele individuale fac porția fixă. Le faci duminica pentru toată săptămâna.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "pancakes-iaurt",
+   "nume": "Pancakes cu iaurt grecesc",
+   "masa": "mic dejun/desert",
+   "categorie": "moderat",
+   "kcal_original_estimat": 500,
+   "kcal_adaptat_estimat": 380,
+   "portie": "3 pancakes mici + 100 g iaurt grecesc + fructe",
+   "modificari": [
+    "Deja o alegere bună: iaurtul grecesc aduce proteine",
+    "Aluat cu ou și fulgi de ovăz sau banană; fără sirop din belșug (1 linguriță miere)"
+   ],
+   "completare": "Poate fi și desert de seară la jumătate de porție",
+   "desert_seara": true,
+   "reteta": {
+    "portii": 2,
+    "timp_activ": 10,
+    "timp_total": 25,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "oua",
+     "lactate",
+     "gluten"
+    ],
+    "ingrediente": [
+     "2 ouă",
+     "1 banană",
+     "80 g fulgi de ovăz (sau făină)",
+     "100 ml lapte",
+     "1 linguriță praf de copt",
+     "Servire: 200 g iaurt grecesc, fructe"
+    ],
+    "pasi": [
+     "Pune totul în blender 30 de secunde.",
+     "Tigaie antiaderentă la foc mic, unsă cu un șervețel.",
+     "Câte o lingură de aluat; întoarce când apar bule, ~2 min pe parte.",
+     "Servește cu iaurt grecesc și fructe."
+    ],
+    "sfat": "Banana îndulcește aluatul: nu mai trebuie zahăr.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "piure",
+   "nume": "Piure de cartofi",
+   "masa": "garnitură",
+   "categorie": "moderat",
+   "kcal_original_estimat": 280,
+   "kcal_adaptat_estimat": 180,
+   "portie": "200 g (cât 2 pumni)",
+   "modificari": [
+    "Lapte 1,5% și 1 linguriță de unt, nu bucata de unt",
+    "Opțional: jumătate cartofi, jumătate conopidă"
+   ],
+   "completare": "Carne slabă + murături",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 30,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "cartofi",
+     "lactate"
+    ],
+    "ingrediente": [
+     "1 kg cartofi (sau 600 g cartofi + 400 g conopidă)",
+     "200 ml lapte 1,5%, cald",
+     "15 g unt (1 lingură)",
+     "sare, nucșoară"
+    ],
+    "pasi": [
+     "Fierbe cartofii cuburi în apă cu sare, 15–20 min.",
+     "Scurge-i bine și lasă-i 1 min să iasă aburul.",
+     "Pisează-i cu laptele cald și untul.",
+     "Sare și puțină nucșoară."
+    ],
+    "sfat": "Laptele trebuie să fie cald: cel rece face piureul lipicios.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "paste-branza-cuptor",
+   "nume": "Paste cu brânză la cuptor",
+   "masa": "prânz/cină",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 750,
+   "kcal_adaptat_estimat": 450,
+   "portie": "70 g paste crude/porție",
+   "modificari": [
+    "Brânză de vaci + ou ca bază, cașcaval doar deasupra",
+    "Adaugă broccoli sau spanac în tavă"
+   ],
+   "completare": "Salată verde",
+   "desert_seara": false,
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 45,
+    "dificultate": 1,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "gluten",
+     "lactate",
+     "oua"
+    ],
+    "ingrediente": [
+     "300 g paste",
+     "400 g brânză de vaci",
+     "2 ouă",
+     "150 g iaurt sau smântână 12%",
+     "60 g cașcaval",
+     "300 g broccoli",
+     "sare, piper"
+    ],
+    "pasi": [
+     "Fierbe pastele cu 2 min mai puțin decât scrie pe pachet. Broccoli în aceeași apă, ultimele 3 min.",
+     "Amestecă brânza, ouăle, iaurtul, sare și piper.",
+     "Amestecă totul cu pastele și pune în tavă.",
+     "Cașcaval deasupra. Cuptor la 180°C, 25–30 min."
+    ],
+    "sfat": "Porția ta: un sfert din tavă, cu salată verde lângă.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "fasole-verde-pui",
+   "nume": "Mâncare de fasole verde cu pui",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 450,
+   "kcal_adaptat_estimat": 330,
+   "portie": "350 g (~120–150 g carne)",
+   "modificari": [
+    "Ca mâncarea de mazăre, cu și mai puține calorii: fasolea verde are fibre multe",
+    "Fasolea congelată nu cere curățat"
+   ],
+   "completare": "Mămăligă mică sau 1 felie de pâine",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Mâncarea de mazăre",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 40,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "pui",
+     "ceapa",
+     "rosii"
+    ],
+    "ingrediente": [
+     "600 g piept sau pulpe de pui fără piele",
+     "1 kg fasole verde congelată",
+     "2 cepe",
+     "3 căței de usturoi",
+     "400 g roșii tocate din conservă",
+     "1 lingură ulei",
+     "mărar, pătrunjel, sare, piper"
+    ],
+    "pasi": [
+     "Taie carnea cuburi și ceapa mărunt.",
+     "Călește ceapa în ulei cu 2–3 linguri de apă, 5 min.",
+     "Adaugă carnea, 5 min.",
+     "Pune fasolea congelată, roșiile și un pahar de apă.",
+     "Fierbe cu capac 20 min, până fasolea e moale.",
+     "Usturoi pisat, mărar și pătrunjel la final."
+    ],
+    "sfat": "Se păstrează 3 zile: bună pentru caserolă.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "ciulama-pui",
+   "nume": "Ciulama de pui cu ciuperci (light)",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 650,
+   "kcal_adaptat_estimat": 420,
+   "portie": "300 g ciulama + mămăligă cât pumnul",
+   "modificari": [
+    "Sosul se leagă cu lapte 1,5% și amidon, nu cu smântână și unt",
+    "Ciuperci din belșug: porție mare, calorii puține"
+   ],
+   "completare": "Mămăligă 150 g + murături",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Tocănița și mămăliga",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 20,
+    "timp_total": 40,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "pui",
+     "ciuperci",
+     "ceapa",
+     "lactate",
+     "porumb"
+    ],
+    "ingrediente": [
+     "600 g piept sau pulpe de pui dezosate",
+     "500 g ciuperci",
+     "1 ceapă",
+     "400 ml lapte 1,5%",
+     "2 linguri amidon de porumb",
+     "2 linguri smântână 12%",
+     "1 lingură ulei",
+     "mărar, sare, piper"
+    ],
+    "pasi": [
+     "Taie puiul cuburi, ceapa mărunt, ciupercile felii.",
+     "Ceapa în ulei 4 min, apoi puiul 6 min.",
+     "Adaugă ciupercile și lasă-le până scad și se evaporă apa, ~8 min.",
+     "Amestecă amidonul în laptele rece și toarnă peste. Fierbe amestecând 3–4 min, până se îngroașă.",
+     "Ia de pe foc, adaugă smântâna, mărarul, sare și piper."
+    ],
+    "sfat": "Seamănă cu ciulamaua clasică, dar are cam jumătate din calorii.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "pui-legume-tava",
+   "nume": "Pui cu legume la tavă",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 600,
+   "kcal_adaptat_estimat": 430,
+   "portie": "1 pulpă fără piele (sau 150 g piept) + legume + 150 g cartofi",
+   "modificari": [
+    "Totul într-o singură tavă: mai puțin de spălat",
+    "Legumele iau gustul puiului, cu foarte puțin ulei"
+   ],
+   "completare": "Salată verde",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Pulpele la air fryer",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 55,
+    "dificultate": 1,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "pui",
+     "cartofi",
+     "morcov",
+     "ardei",
+     "ceapa"
+    ],
+    "ingrediente": [
+     "4 pulpe de pui fără piele (sau 600 g piept)",
+     "600 g cartofi",
+     "3 morcovi",
+     "2 ardei",
+     "2 cepe roșii",
+     "1 dovlecel",
+     "1 lingură ulei",
+     "usturoi, boia, cimbru, rozmarin, sare"
+    ],
+    "pasi": [
+     "Încinge cuptorul la 200°C.",
+     "Taie legumele bucăți mari, cartofii mai mici (se gătesc mai greu).",
+     "Amestecă legumele într-un bol cu uleiul și condimentele, apoi întinde-le în tavă.",
+     "Așază puiul condimentat deasupra.",
+     "Cuptor 45 min; amestecă legumele o dată la jumătate.",
+     "Verifică puiul lângă os: zeama limpede înseamnă gata."
+    ],
+    "sfat": "Folosește o tavă mare: legumele înghesuite fierb în loc să se rumenească.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "chiftele-cuptor",
+   "nume": "Chiftele la cuptor",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 550,
+   "kcal_adaptat_estimat": 350,
+   "portie": "4 chiftele medii (~150 g)",
+   "modificari": [
+    "La cuptor sau air fryer, nu prăjite în ulei",
+    "Morcov și dovlecel ras în compoziție: chiftele mai zemoase, mai puține calorii"
+   ],
+   "completare": "Piure light + murături",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Șnițelul și ardeii umpluți",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 25,
+    "timp_total": 50,
+    "dificultate": 1,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "porc",
+     "pui",
+     "oua",
+     "gluten",
+     "morcov",
+     "ceapa"
+    ],
+    "ingrediente": [
+     "500 g carne tocată slabă (pui + porc)",
+     "1 ceapă rasă",
+     "1 morcov ras",
+     "1 dovlecel mic ras și stors",
+     "1 ou",
+     "3 linguri pesmet",
+     "2 căței de usturoi",
+     "mărar, pătrunjel, cimbru, sare, piper",
+     "spray de ulei"
+    ],
+    "pasi": [
+     "Încinge cuptorul la 200°C și pune hârtie de copt în tavă.",
+     "Stoarce bine dovlecelul ras de apă.",
+     "Amestecă toate ingredientele și frământă 2 min.",
+     "Formează chiftele cu mâinile ude, ca să nu se lipească.",
+     "Pulverizează puțin ulei pe ele.",
+     "Cuptor 22 min, întoarse la jumătate."
+    ],
+    "sfat": "Se congelează crude, pe o tavă, apoi în pungă: cină rapidă în altă seară.",
+    "alternativa": "Cu air fryer: 190°C, 12–14 min."
+   }
+  },
+  {
+   "id": "musaca-cartofi",
+   "nume": "Musaca de cartofi (light)",
+   "masa": "prânz/cină",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 700,
+   "kcal_adaptat_estimat": 450,
+   "portie": "1/6 din tavă",
+   "modificari": [
+    "Carne slabă și mai puțină, mai multe straturi de cartofi",
+    "Deasupra iaurt cu ou în loc de smântână grasă"
+   ],
+   "completare": "Salată de varză sau murături",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Lasagna și cartofii la cuptor",
+   "reteta": {
+    "portii": 6,
+    "timp_activ": 30,
+    "timp_total": 90,
+    "dificultate": 2,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "porc",
+     "pui",
+     "cartofi",
+     "oua",
+     "lactate",
+     "ceapa",
+     "rosii"
+    ],
+    "ingrediente": [
+     "1,2 kg cartofi",
+     "500 g carne tocată slabă",
+     "1 ceapă",
+     "2 linguri pastă de tomate",
+     "300 g iaurt",
+     "2 ouă",
+     "50 g cașcaval ras",
+     "1 lingură ulei",
+     "cimbru, boia, sare, piper"
+    ],
+    "pasi": [
+     "Fierbe cartofii feliați 7 min în apă cu sare, să rămână tari.",
+     "Ceapa și carnea în ulei, 10 min, cu pasta de tomate și condimentele.",
+     "În tava unsă: strat de cartofi, strat de carne; repetă și termină cu cartofi.",
+     "Bate iaurtul cu ouăle și puțină sare și toarnă-l deasupra.",
+     "Cuptor la 180°C, 40 min. Cașcavalul în ultimele 10 min.",
+     "Las-o 10 min înainte de tăiat în porții egale."
+    ],
+    "sfat": "Mâncare de weekend; restul merge în caserole.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "gulas-porc",
+   "nume": "Gulaș de porc cu cartofi",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 600,
+   "kcal_adaptat_estimat": 420,
+   "portie": "350 g (~120 g carne)",
+   "modificari": [
+    "Pulpă de porc, nu ceafă",
+    "Multă ceapă și ardei; cartofii doar o parte din oală"
+   ],
+   "completare": "Murături",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Tocănița și mâncarea de cartofi",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 20,
+    "timp_total": 80,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "porc",
+     "cartofi",
+     "ceapa",
+     "ardei",
+     "rosii"
+    ],
+    "ingrediente": [
+     "600 g pulpă de porc",
+     "600 g cartofi",
+     "3 cepe",
+     "2 ardei",
+     "2 linguri pastă de tomate",
+     "1 lingură boia dulce",
+     "1 lingură ulei",
+     "chimen, dafin, cimbru, sare, piper"
+    ],
+    "pasi": [
+     "Taie carnea cuburi mici, ceapa mărunt.",
+     "Ceapa în ulei 6 min, apoi carnea 8 min.",
+     "Boiaua, pasta de tomate, dafinul și 500 ml apă. Fierbe cu capac 40 min.",
+     "Adaugă ardeii și cartofii cuburi, încă 25 min.",
+     "Potrivește sarea, cimbru la final."
+    ],
+    "sfat": "Dacă vă place tocănița, vă place și asta.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "pilaf-pui",
+   "nume": "Pilaf de pui cu legume",
+   "masa": "prânz/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 600,
+   "kcal_adaptat_estimat": 430,
+   "portie": "300 g (cât 2 pumni) + salată",
+   "modificari": [
+    "Mai multe legume decât în pilaful clasic",
+    "O lingură de ulei la toată oala"
+   ],
+   "completare": "Murături sau salată de varză",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Puiul cu orez",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 40,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "pui",
+     "orez",
+     "ceapa",
+     "morcov",
+     "ardei",
+     "mazare"
+    ],
+    "ingrediente": [
+     "500 g piept sau pulpe de pui dezosate",
+     "250 g orez",
+     "1 ceapă",
+     "2 morcovi",
+     "1 ardei",
+     "200 g mazăre congelată",
+     "1 lingură ulei",
+     "700 ml apă fierbinte sau supă",
+     "cimbru, boia, sare, piper"
+    ],
+    "pasi": [
+     "Taie puiul cuburi, ceapa, morcovii și ardeiul mărunt.",
+     "Ceapa și puiul în ulei, 6 min.",
+     "Adaugă morcovii, ardeiul și orezul spălat; amestecă 2 min.",
+     "Toarnă apa fierbinte, pune mazărea, sarea și condimentele.",
+     "Foc mic cu capac 20 min, fără să amesteci.",
+     "Lasă-l 5 min acoperit înainte de servit."
+    ],
+    "sfat": "Orezul cu legume înseamnă porție mai mare la aceleași calorii.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "dovlecei-umpluti",
+   "nume": "Dovlecei umpluți",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 500,
+   "kcal_adaptat_estimat": 350,
+   "portie": "2 jumătăți de dovlecel + sos",
+   "modificari": [
+    "Aceeași umplutură ca la ardeii umpluți",
+    "Dovlecelul are și mai puține calorii decât ardeiul"
+   ],
+   "completare": "1 lingură smântână 12%, fără pâine",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Ardeii umpluți",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 25,
+    "timp_total": 60,
+    "dificultate": 2,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "porc",
+     "pui",
+     "orez",
+     "ceapa",
+     "rosii",
+     "oua"
+    ],
+    "ingrediente": [
+     "4 dovlecei medii",
+     "400 g carne tocată slabă",
+     "60 g orez",
+     "1 ceapă",
+     "1 ou",
+     "400 ml passata de roșii",
+     "mărar, pătrunjel, sare, piper"
+    ],
+    "pasi": [
+     "Taie dovleceii pe lung și scobește miezul cu o linguriță. Toacă miezul.",
+     "Amestecă carnea, orezul spălat, ceapa tocată, oul, verdeața, jumătate din miez și condimentele.",
+     "Umple dovleceii și așază-i în tavă.",
+     "Toarnă passata amestecată cu restul de miez și 200 ml apă.",
+     "Acoperă cu folie: cuptor la 180°C, 35 min, apoi descoperit încă 10 min."
+    ],
+    "sfat": "Varianta mai rapidă a ardeilor umpluți.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "varza-cluj",
+   "nume": "Varză à la Cluj (light)",
+   "masa": "prânz/cină",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 750,
+   "kcal_adaptat_estimat": 450,
+   "portie": "1/6 din tavă",
+   "modificari": [
+    "Carne tocată slabă, mai puțin orez",
+    "Smântână 12%, doar deasupra"
+   ],
+   "completare": "Murături",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Sarmalele",
+   "reteta": {
+    "portii": 6,
+    "timp_activ": 40,
+    "timp_total": 120,
+    "dificultate": 2,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "porc",
+     "varza",
+     "orez",
+     "ceapa",
+     "lactate"
+    ],
+    "ingrediente": [
+     "1,5 kg varză murată (sau dulce)",
+     "500 g carne tocată slabă de porc",
+     "60 g orez",
+     "1 ceapă",
+     "2 linguri pastă de tomate",
+     "150 g smântână 12%",
+     "50 g afumătură (pentru gust)",
+     "1 lingură ulei",
+     "cimbru, piper, boia"
+    ],
+    "pasi": [
+     "Toacă varza și călește-o 20 min cu uleiul și puțină apă.",
+     "Fierbe orezul 10 min. Ceapa și carnea 8 min, apoi orezul și condimentele.",
+     "În tavă: strat de varză, strat de carne, strat de varză.",
+     "Afumătura tăiată fin printre straturi, apoi pasta de tomate cu 200 ml apă deasupra.",
+     "Cuptor la 180°C, 50 min; smântâna deasupra în ultimele 10 min."
+    ],
+    "sfat": "Gustul de sarmale, fără rulat: jumătate din muncă.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "frittata",
+   "nume": "Frittata la cuptor cu legume",
+   "masa": "mic dejun/cină",
+   "categorie": "zilnic",
+   "kcal_original_estimat": 400,
+   "kcal_adaptat_estimat": 280,
+   "portie": "un sfert din tavă",
+   "modificari": [
+    "Ca omleta, dar pentru toată familia deodată",
+    "Legume multe, brânză puțină"
+   ],
+   "completare": "Salată + 1 felie de pâine",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Omleta",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 30,
+    "dificultate": 1,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "oua",
+     "lactate",
+     "ardei",
+     "ciuperci"
+    ],
+    "ingrediente": [
+     "10 ouă",
+     "150 ml lapte 1,5%",
+     "2 ardei",
+     "200 g ciuperci",
+     "100 g telemea sau feta",
+     "ceapă verde, mărar, sare, piper",
+     "spray de ulei"
+    ],
+    "pasi": [
+     "Încinge cuptorul la 190°C și unge tava cu spray.",
+     "Taie legumele mărunt și pune-le în tavă.",
+     "Bate ouăle cu laptele, sare și piper; toarnă peste legume.",
+     "Sfărâmă brânza deasupra.",
+     "Cuptor 22 min, până nu mai tremură în mijloc."
+    ],
+    "sfat": "Rece e la fel de bună: perfectă pentru caserolă.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "paste-bolognese",
+   "nume": "Paste cu sos de carne (bolognese light)",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 750,
+   "kcal_adaptat_estimat": 480,
+   "portie": "70 g paste crude + un polonic de sos",
+   "modificari": [
+    "Ca lasagna, dar gata în 30 de minute",
+    "Morcov și dovlecel ras în sos: mai mult sos, aceleași calorii"
+   ],
+   "completare": "Salată verde",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Lasagna",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 35,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "vita",
+     "porc",
+     "gluten",
+     "rosii",
+     "ceapa",
+     "morcov",
+     "lactate"
+    ],
+    "ingrediente": [
+     "300 g paste",
+     "400 g carne tocată slabă",
+     "1 ceapă",
+     "1 morcov ras",
+     "1 dovlecel ras",
+     "700 ml passata de roșii",
+     "2 căței de usturoi",
+     "oregano, busuioc, sare, piper",
+     "30 g parmezan ras"
+    ],
+    "pasi": [
+     "Pune apa pentru paste la fiert.",
+     "Ceapa și carnea într-o tigaie mare, 8 min, fără ulei: carnea lasă grăsime.",
+     "Adaugă morcovul, dovlecelul, usturoiul, passata și condimentele. Fierbe 15 min.",
+     "Fierbe pastele după instrucțiunile de pe pachet.",
+     "Porția ta: 70 g paste crude (cântărite înainte de fiert), sos din belșug, puțin parmezan."
+    ],
+    "sfat": "Sosul se dublează ușor și se congelează.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "shaorma-farfurie",
+   "nume": "Shaorma de casă la farfurie",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 900,
+   "kcal_adaptat_estimat": 520,
+   "portie": "150 g pui + salată mare + 100 g cartofi + sos",
+   "modificari": [
+    "Pui și cartofi la air fryer",
+    "Sos de iaurt cu usturoi în loc de maioneză",
+    "Fără lipie, sau o lipie mică"
+   ],
+   "completare": "Varză, roșii, castraveți, murături: din belșug",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Frigăruile și cartofii prăjiți",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 20,
+    "timp_total": 40,
+    "dificultate": 1,
+    "aparate": [
+     "airfryer"
+    ],
+    "ingrediente_tag": [
+     "pui",
+     "cartofi",
+     "lactate"
+    ],
+    "ingrediente": [
+     "700 g pulpe de pui dezosate fără piele",
+     "Marinată: 2 linguri iaurt, usturoi, boia, chimion, cimbru, sare",
+     "500 g cartofi",
+     "1 linguriță ulei",
+     "Sos: 250 g iaurt grecesc, 3 căței de usturoi, mărar, sare",
+     "Salată: varză albă, roșii, castraveți, murături, ceapă"
+    ],
+    "pasi": [
+     "Marinează puiul tăiat fâșii, minim 20 min.",
+     "Cartofii bețe, cu uleiul: air fryer 200°C, 20 min.",
+     "Puiul în air fryer, 200°C, 13 min, scuturat o dată.",
+     "Sosul: iaurt, usturoi pisat, mărar, sare.",
+     "Pe farfurie: jumătate salată, puiul, câțiva cartofi, sos."
+    ],
+    "sfat": "Copiii o iau drept mâncare de oraș: cina perfectă de vineri.",
+    "alternativa": "Fără air fryer: puiul în tigaie-grill, cartofii la cuptor 220°C, 30 min."
+   }
+  },
+  {
+   "id": "peste-pane",
+   "nume": "Pește pane la air fryer",
+   "masa": "prânz/cină",
+   "categorie": "moderat",
+   "kcal_original_estimat": 500,
+   "kcal_adaptat_estimat": 300,
+   "portie": "150 g pește",
+   "modificari": [
+    "Ca șnițelul, dar cu pește alb (cod, merluciu)",
+    "Pește o dată pe săptămână e recomandat de toate cărțile"
+   ],
+   "completare": "Piure light sau cartofi la air fryer + salată de varză",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Șnițelul",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 10,
+    "timp_total": 25,
+    "dificultate": 1,
+    "aparate": [
+     "airfryer"
+    ],
+    "ingrediente_tag": [
+     "peste",
+     "oua",
+     "gluten"
+    ],
+    "ingrediente": [
+     "600 g file de pește alb (cod, merluciu)",
+     "2 ouă",
+     "80 g pesmet",
+     "sare, piper, lămâie",
+     "spray de ulei"
+    ],
+    "pasi": [
+     "Usucă bine peștele cu un prosop și taie-l bucăți.",
+     "Sare și piper.",
+     "Trece-l prin ou bătut, apoi prin pesmet.",
+     "Pulverizează puțin ulei.",
+     "Air fryer la 200°C, 11 min, întors la jumătate.",
+     "Servește cu lămâie."
+    ],
+    "sfat": "Peștele congelat se dezgheață în frigider de dimineață.",
+    "alternativa": "Fără air fryer: cuptor la 220°C, 15–18 min."
+   }
+  },
+  {
+   "id": "ciorba-perisoare",
+   "nume": "Ciorbă de perișoare (weekend)",
+   "masa": "prânz weekend",
+   "categorie": "moderat",
+   "kcal_original_estimat": 450,
+   "kcal_adaptat_estimat": 300,
+   "portie": "un castron mare (~400 ml) cu 5–6 perișoare",
+   "modificari": [
+    "Un castron înainte de felul doi te satură cu puține calorii",
+    "Perișoare din carne slabă, fără rântaș"
+   ],
+   "completare": "Fără pâine sau 1 felie",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Ciorbele de weekend",
+   "reteta": {
+    "portii": 6,
+    "timp_activ": 30,
+    "timp_total": 75,
+    "dificultate": 2,
+    "aparate": [],
+    "ingrediente_tag": [
+     "porc",
+     "pui",
+     "orez",
+     "ceapa",
+     "morcov",
+     "ardei",
+     "rosii",
+     "oua"
+    ],
+    "ingrediente": [
+     "400 g carne tocată slabă",
+     "50 g orez",
+     "1 ou",
+     "2 cepe",
+     "2 morcovi",
+     "1 păstârnac sau o bucată de țelină",
+     "1 ardei",
+     "400 g roșii tocate",
+     "2,5 l apă",
+     "borș sau zeamă de lămâie",
+     "leuștean, pătrunjel, sare"
+    ],
+    "pasi": [
+     "Fierbe apa cu legumele tocate mărunt, 20 min.",
+     "Amestecă carnea cu orezul, oul, puțină ceapă rasă și sare; fă perișoare cât o nucă, cu mâinile ude.",
+     "Pune perișoarele în apa care fierbe, una câte una.",
+     "Adaugă roșiile și fierbe încet 25 min.",
+     "Acrește cu borș sau lămâie, dă un clocot.",
+     "Leuștean și pătrunjel la final."
+    ],
+    "sfat": "Faci o oală duminica: un castron merge în caserolă luni.",
+    "alternativa": ""
+   }
+  },
+  {
+   "id": "papanasi-airfryer",
+   "nume": "Papanași la air fryer (light)",
+   "masa": "desert/mic dejun",
+   "categorie": "ocazional",
+   "kcal_original_estimat": 600,
+   "kcal_adaptat_estimat": 300,
+   "portie": "2 papanași mici",
+   "modificari": [
+    "Copți, nu prăjiți în ulei",
+    "Cu iaurt grecesc și puțină dulceață, în loc de smântână și dulceață multă"
+   ],
+   "completare": "Duminică dimineața",
+   "desert_seara": false,
+   "nou": true,
+   "seamana_cu": "Clătitele și gofrele",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 15,
+    "timp_total": 30,
+    "dificultate": 2,
+    "aparate": [
+     "airfryer"
+    ],
+    "ingrediente_tag": [
+     "lactate",
+     "oua",
+     "gluten",
+     "zahar"
+    ],
+    "ingrediente": [
+     "500 g brânză dulce de vaci",
+     "2 ouă",
+     "120 g făină",
+     "1 linguriță praf de copt",
+     "2 linguri zahăr",
+     "vanilie, coajă de lămâie",
+     "Servire: 200 g iaurt grecesc, 4 lingurițe dulceață de afine"
+    ],
+    "pasi": [
+     "Amestecă brânza, ouăle, zahărul, vanilia și coaja de lămâie.",
+     "Adaugă făina cu praful de copt, cât să se lege. Aluatul e lipicios, e normal.",
+     "Cu mâinile ude, fă 8 bile mici și turtește-le.",
+     "Air fryer pe hârtie de copt, 180°C, 13 min.",
+     "Servește cu iaurt grecesc și o linguriță de dulceață."
+    ],
+    "sfat": "Mâncare de duminică dimineața, nu de seară.",
+    "alternativa": "Fără air fryer: cuptor la 190°C, 20 min."
+   }
+  },
+  {
+   "id": "mere-coapte",
+   "nume": "Mere coapte cu scorțișoară",
+   "masa": "desert",
+   "categorie": "desert",
+   "kcal_original_estimat": 250,
+   "kcal_adaptat_estimat": 150,
+   "portie": "1 măr mare",
+   "modificari": [
+    "Desert dulce aproape fără zahăr adăugat",
+    "Se fac 4 deodată, cât timp mâncați cina"
+   ],
+   "completare": "Desert sigur de seară",
+   "desert_seara": true,
+   "nou": true,
+   "seamana_cu": "Deserturile de seară",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 5,
+    "timp_total": 30,
+    "dificultate": 1,
+    "aparate": [
+     "cuptor"
+    ],
+    "ingrediente_tag": [
+     "nuci"
+    ],
+    "ingrediente": [
+     "4 mere",
+     "40 g nuci tocate",
+     "2 lingurițe miere",
+     "scorțișoară, vanilie"
+    ],
+    "pasi": [
+     "Scoate cotorul merelor cu o linguriță, fără să le străpungi de tot.",
+     "Umple-le cu nucă, scorțișoară și puțină miere.",
+     "Pune-le în tavă cu 3 linguri de apă.",
+     "Cuptor la 180°C, 25 min, până se înmoaie."
+    ],
+    "sfat": "Calde, cu o lingură de iaurt grecesc: desert de iarnă.",
+    "alternativa": "Fără cuptor: air fryer la 170°C, 15 min."
+   }
+  },
+  {
+   "id": "gris-cu-lapte",
+   "nume": "Griș cu lapte",
+   "masa": "desert",
+   "categorie": "desert",
+   "kcal_original_estimat": 300,
+   "kcal_adaptat_estimat": 200,
+   "portie": "200 g (un bol mic)",
+   "modificari": [
+    "Lapte 1,5%, zahăr la jumătate",
+    "Ca orezul cu lapte, dar gata în 10 minute"
+   ],
+   "completare": "Desert sigur de seară",
+   "desert_seara": true,
+   "nou": true,
+   "seamana_cu": "Orezul cu lapte",
+   "reteta": {
+    "portii": 4,
+    "timp_activ": 5,
+    "timp_total": 12,
+    "dificultate": 1,
+    "aparate": [],
+    "ingrediente_tag": [
+     "lactate",
+     "gluten",
+     "zahar"
+    ],
+    "ingrediente": [
+     "800 ml lapte 1,5%",
+     "70 g griș",
+     "40 g zahăr",
+     "vanilie, coajă de lămâie, scorțișoară"
+    ],
+    "pasi": [
+     "Fierbe laptele cu coaja de lămâie.",
+     "Presară grișul în ploaie, amestecând continuu.",
+     "Foc mic 6 min, amestecând, până se îngroașă.",
+     "Zahărul și vanilia la final.",
+     "Împarte imediat în boluri, scorțișoară deasupra."
+    ],
+    "sfat": "Se îngroașă mult la rece: ia-l de pe foc cât e încă moale.",
+    "alternativa": ""
+   }
+  }
+ ],
+ "tag_uri": {
+  "pui": "Pui",
+  "porc": "Porc",
+  "curcan": "Curcan",
+  "vita": "Vită",
+  "ficat": "Ficat",
+  "oua": "Ouă",
+  "lactate": "Lactate",
+  "gluten": "Făină/gluten",
+  "cartofi": "Cartofi",
+  "orez": "Orez",
+  "porumb": "Mălai",
+  "mazare": "Mazăre",
+  "varza": "Varză",
+  "ardei": "Ardei",
+  "ceapa": "Ceapă",
+  "morcov": "Morcov",
+  "rosii": "Roșii",
+  "ciuperci": "Ciuperci",
+  "zahar": "Zahăr",
+  "peste": "Pește",
+  "nuci": "Nuci"
+ }
+}</script>
+<script>
+{
+const DISHES=JSON.parse(document.getElementById('dishes').textContent).mancaruri;
+const byId=Object.fromEntries(DISHES.map(d=>[d.id,d]));
+const NOT_DINNER=['ciorba-perisoare','papanasi-airfryer','mere-coapte','gris-cu-lapte','cartofi-prajiti','orez-fiert','piure','cartofi-cuptor-branza','cereale','gofre','clatite','pancakes-iaurt','orez-cu-lapte','crema-zahar-ars'];
+const DINNERS=DISHES.filter(d=>!NOT_DINNER.includes(d.id));const AUTO0=DINNERS.filter(d=>!['omleta','oua-ochi'].includes(d.id));
+const GARN=d=>/mămăligă|orez|garnitur|piure|cartofi/i.test(d.completare)?150:0;
+const DESSERTS=[...DISHES.filter(d=>d.desert_seara).map(d=>({id:d.id,nume:d.nume+' (light)',kcal:d.id==='pancakes-iaurt'?190:d.kcal_adaptat_estimat,portie:d.id==='pancakes-iaurt'?'jumătate de porție':d.portie})),{id:'iaurt-fructe',nume:'Iaurt grecesc cu fructe și scorțișoară',kcal:160,portie:'150 g iaurt 2% + o mână de fructe'}];
+const ACT=[1.2,1.375,1.55,1.725,1.9],ACTN=['Sedentar (birou, fără sport)','Ușor activ (mers 1–3 zile/săpt.)','Moderat activ (sport 3–5 zile)','Foarte activ (sport 6–7 zile)','Extrem de activ (muncă fizică + sport)'];
+const TIPS=[["Uleiul se măsoară: o lingură la toată oala, o linguriță în tigaie. O lingură are ~120 kcal.","lista familiei"],["Proteină la fiecare masă, 20–30 g. Ține de foame și taie pofta de dulce.","30-Day Plan"],["Jumătate din farfurie legume sau salată. Începe cina cu salata.","Choose You Now"],["Mănânci când foamea e la 4–7 din 10 și te oprești la 80% sătul.","30-Day Plan"],["Fără telefon sau televizor la masă: mănânci mai încet și mai puțin.","Mayo Clinic Diet"],["Cântarul sare de la o zi la alta din cauza apei. Contează doar media pe 7 zile.","Nutrition Bible"],["O zi ratată nu strică nimic. Contează doar următoarea masă.","30-Day Plan"],["7–8 ore de somn scad poftele de dulce mai mult decât orice voință.","30-Day Plan"],["Apă: cam 33 ml pe kilogram pe zi. Setea seara seamănă cu foamea.","30-Day Plan"],["Foamea vine la ora la care ești obișnuit să mănânci. Se reeducă în 1–2 săptămâni.","Nutrition Bible"],["Interdicțiile cresc poftele. Desertul planificat face parte din plan, nu e o abatere.","Science of Nutrition"],["Când pui cina în farfurii, pune deoparte din prima caserola ta de mâine.","planul tău"],["30 de minute de mers pe zi, chiar împărțite în trei bucăți de 10.","Mayo Clinic Diet"],["Ce nu e în casă nu se mănâncă la 22:00. Dulciurile se cumpără pe porții.","Mayo Clinic Diet"],["Dacă slăbești mai mult de 1% din greutate pe săptămână, mănânci prea puțin și crește riscul să renunți.","Nutrition Bible"],["Pauza de dietă e planificată. Nu e eșec, e ce te ajută să nu renunți.","Nutrition Bible"],["Periajul de dinți după desert e semnalul că bucătăria s-a închis.","planul tău"],["Testul țelinei: dacă nu ți-ar fi poftă de un măr sau un băț de țelină, nu e foame, e poftă.","Choose You Now"]];
+const RAW=JSON.parse(document.getElementById('dishes').textContent),TAGS=RAW.tag_uri;
+const PROT=['pui','porc','curcan','vita','ficat'];
+const APN={airfryer:'Air fryer',gratar:'Grătar',cuptor:'Cuptor','aparat-gofre':'Aparat de gofre'};
+const LVL={1:'Începător',2:'Mediu',3:'Avansat'},DIFN={1:'ușor',2:'mediu',3:'cere răbdare'};
+const DEF_COOK={lvl:2,wd:60,we:180,ap:['airfryer','gratar','cuptor','aparat-gofre'],no:[],fav:[],fam:4,noi:true};
+const hidden=id=>!!(S.hidden&&S.hidden[id]);
+const AUTOf=()=>AUTO0.filter(d=>!hidden(d.id)&&(cook().noi||!d.nou));
+const servOf=id=>(S.serv&&S.serv[id])||cook().fam||4;
+function fmtQ(v,u){if(u&&v<20){const r=Math.round(v*10)/10;return String(r).replace('.',',')}if(v>=200)v=Math.round(v/10)*10;else if(v>=20)v=Math.round(v/5)*5;else if(v>=3)v=Math.round(v);else v=Math.round(v*2)/2;const w=Math.floor(v),f=v-w;return f?(w?w:'')+'½':String(w)}
+function scaleTxt(t,f){if(Math.abs(f-1)<1e-9)return t;return t.replace(/\d+(?:,\d+)?|[½¼¾]/g,(m,off,str)=>{const prev=str[off-1]||'';if(/[\d,]/.test(prev))return m;if(/^\s*(%|°)/.test(str.slice(off+m.length)))return m;const n={'½':.5,'¼':.25,'¾':.75}[m]??parseFloat(m.replace(',','.'));return fmtQ(n*f,/^\s*(kg|l)\b/.test(str.slice(off+m.length)))})}
+const ingOf=id=>{const r=byId[id].reteta,f=servOf(id)/r.portii;return r.ingrediente.map(x=>scaleTxt(x,f))};
+const cook=()=>Object.assign({},DEF_COOK,(S.profile&&S.profile.cook)||{});
+function avoided(d){const c=cook(),tg=d.reteta.ingrediente_tag,pr=tg.filter(x=>PROT.includes(x));return tg.some(x=>!PROT.includes(x)&&c.no.includes(x))||(pr.length>0&&pr.every(x=>c.no.includes(x)))}
+function fits(d,we){const c=cook(),r=d.reteta;return r.timp_total<=(we?c.we:c.wd)&&!(c.lvl===1&&r.dificultate===3&&!we)}
+const hm2=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const ENC_DAY={1:'Ziua 1. Nu începi o dietă, începi un obicei. Azi ai nevoie doar de caserolă, cină și desertul planificat.',2:'Ziua 2. Foamea de seară poate fi încă acolo. E normal: corpul abia învață ritmul nou.',3:'Ziua 3. Cele mai grele zile sunt primele. Fiecare zi de acum e mai ușoară decât ieri.',7:'O săptămână întreagă. Partea cea mai grea, începutul, e în spate.',10:'Ziua 10. Rămâi pe ritm, fără să fie nevoie de perfecțiune.',12:'Ziua 12. Pe aici renunțai înainte. Acum știi de ce: foamea de seară și pofta de dulce. Și ai un plan pentru amândouă.',13:'Ziua 13. Mâine e linia de sosire a primei faze. Încă o zi.',14:'Ziua 14. Ai trecut de punctul unde renunțai înainte. Asta e o victorie adevărată.',15:'Ziua 15. Teritoriu nou. De aici înainte, fiecare zi e mai mult decât ai reușit până acum.',21:'Trei săptămâni. Obiceiurile încep să se lege: nu mai e efort, e ritm.',30:'O lună! Deschide Progres și uită-te la linia roșie.',42:'Șase săptămâni. Ai făcut deja ce făceau puțini.',56:'Ziua 56: pauza de dietă se încheie. Pornești blocul următor odihnit.'};
+const ENC=['Azi nu trebuie să fie perfect. Trebuie doar să fie suficient de bun.','Fiecare caserolă luată de acasă înseamnă o seară fără foame de lup.','Nu numeri kilograme azi. Numeri zile bune.','O masă ratată nu strică ziua. Următoarea masă contează.','Mănânci aceeași mâncare ca familia. Doar porția e a ta.','Pofta e un val: urcă, apoi coboară. Tu doar aștepți 10 minute.','Desertul de diseară e deja în plan. Nu trebuie să-l câștigi.','Ce faci azi poți face și peste un an. Asta e diferența față de dietele de până acum.','Media pe 7 zile coboară încet. Încet înseamnă că rămâne jos.','Bea un pahar de apă acum. Corpul confundă des setea cu foamea.','Nu ai nevoie de motivație în fiecare zi. Planul merge și în zilele fără chef.','Cântarul a urcat? Apă, sare, somn. Uită-te la medie, nu la cifra de azi.','Caserola de la prânz decide cum arată seara. Mănânc-o.','Fiecare poftă trecută o face pe următoarea mai slabă.','Ai mai trecut prin zile grele. Și pe asta o duci.','Gătești o dată, mănânci bine de două ori: cina și caserola de mâine.','Somnul e parte din plan. Diseară, culcă-te cu 30 de minute mai devreme.','Copiii văd ce pui în farfurie. Salata ta de azi e și lecția lor.','Nu te compara cu alții. Compară-te cu tine de acum o lună.','Azi e o zi obișnuită. Zilele obișnuite, una după alta, fac rezultatul.'];
+function enc(){const d=diffD(S.profile.start,dk())+1;return d<1?'Planul pornește pe '+pd(S.profile.start).toLocaleDateString('ro-RO',{day:'numeric',month:'long'})+'. Până atunci, poți să-l explorezi.':ENC_DAY[d]||ENC[d%ENC.length]}
+const DEF_ACTIONS=['Bea un ceai cald','Spală-te pe dinți','Ieși 10 minute la plimbare','Fă un duș','Sună sau scrie cuiva','10 minute de întinderi','Pregătește caserola de mâine'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dk=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diffD=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const WD=['Duminică','Luni','Marți','Miercuri','Joi','Vineri','Sâmbătă'];
+const fmt=n=>Math.round(n).toLocaleString('ro-RO');
+const kg=n=>n==null||isNaN(n)?'–':n.toFixed(1).replace('.',',')+' kg';
+
+let S={profile:null,log:{},plan:{},cravings:[],actions:DEF_ACTIONS.slice(),savedAt:0};
+try{const l=JSON.parse(localStorage.getItem('farfuria')||'null');if(l)S=Object.assign(S,l)}catch(e){}
+let saveT=null;const VAPID='BDRN190xihef-Mchj3t9Jlk8TBGsk1x03kvNbYy2EWTB7e26YoETlzG5HVXGk_W6afwyScXYGdlY2XxJgL5Gq0U';
+function save(){S.savedAt=Date.now();try{localStorage.setItem('farfuria',JSON.stringify(S))}catch(e){}}
+
+// ---------- calcule ----------
+function bmr(p,w){return p.sex==='f'?447.593+9.247*w+3.098*p.h-4.330*p.age:88.362+13.397*w+4.799*p.h-5.677*p.age}
+function weights(){return Object.keys(S.log).filter(k=>S.log[k].w).sort().map(k=>({k,w:+S.log[k].w}))}
+function avg7(endK){const ws=weights().filter(x=>diffD(x.k,endK)>=0&&diffD(x.k,endK)<7);return ws.length?ws.reduce((a,b)=>a+b.w,0)/ws.length:null}
+function curW(){const a=avg7(dk());if(a)return a;const ws=weights();return ws.length?ws[ws.length-1].w:S.profile.w0}
+function phase(k=dk()){
+ const p=S.profile;if(p.reached)return{key:'men',name:'Menținere',desc:'Ai ajuns la țintă. Mănânci cât să păstrezi greutatea.',day:diffD(p.reached,k)+1,left:null};
+ const d=diffD(p.start,k);if(d<14)return{key:'start',name:'Start: obiceiuri',desc:'Primele 2 săptămâni: înveți ritmul zilei, cina și desertul planificat.',day:d+1,left:14-d};
+ const c=(d-14)%56,n=Math.floor((d-14)/56)+1;
+ return c<42?{key:'slab',name:'Slăbire, blocul '+n,desc:'Deficit moderat. La final urmează o pauză planificată.',day:c+1,left:42-c}:{key:'pauza',name:'Pauză de dietă '+n,desc:'Mănânci la menținere 2 săptămâni. Corpul și motivația se refac (Nutrition Bible).',day:c-41,left:56-c};
+}
+function targets(){const p=S.profile,w=curW(),tdee=bmr(p,w)*ACT[p.act];const ph=phase();const floor=p.sex==='f'?1200:1500;
+ const loss=p.kcal?p.kcal:Math.max(floor,tdee-(p.def??500));return{tdee,target:Math.round((ph.key==='pauza'||ph.key==='men'?tdee:loss)/10)*10,ph}}
+function day(k){return S.log[k]||(S.log[k]={items:{},extras:[]})}
+function ensurePlan(){const t=dk();
+ for(let i=0;i<7;i++){const k=addD(t,i);if(S.plan[k])continue;
+  const recent=[];for(let j=-6;j<=6;j++){const pk=addD(k,j);if(j&&S.plan[pk])recent.push(S.plan[pk])}
+  const wd=pd(k).getDay(),we=wd===0||wd===6;
+  const wk=[];for(let j=-6;j<=0;j++){const pk=addD(k,j);if(S.plan[pk])wk.push(byId[S.plan[pk]]?.categorie)}
+  let c=AUTOf().filter(d=>!avoided(d)&&fits(d,we)&&!recent.includes(d.id)&&(d.categorie!=='ocazional'||(we&&!wk.includes('ocazional')))&&(d.categorie!=='moderat'||wk.filter(x=>x==='moderat').length<2));
+  if(!c.length)c=AUTOf().filter(d=>!avoided(d)&&fits(d,we)&&!recent.includes(d.id));if(!c.length)c=AUTOf().filter(d=>!avoided(d)&&!recent.includes(d.id));if(!c.length)c=AUTOf().filter(d=>!avoided(d));if(!c.length)c=AUTOf();if(!c.length)c=AUTO0;
+  const fav=cook().fav;const pool=c.flatMap(d=>Array(1+(d.categorie==='zilnic'?1:0)+d.reteta.ingrediente_tag.filter(x=>fav.includes(x)).length).fill(d));S.plan[k]=pool[Math.floor(Math.random()*pool.length)].id}
+}
+function mealsFor(k){const dn=byId[S.plan[k]],yd=byId[S.plan[addD(k,-1)]];const L=day(k);
+ const desIdx=diffD('2026-01-01',k)%DESSERTS.length;const des=DESSERTS.find(x=>x.id===L.des)||DESSERTS[desIdx];
+ return[
+ {id:'dim',t:'Dimineața (opțional)',n:'150 g iaurt grecesc sau 2 ouă fierte',k:180,c:'var(--yel)'},
+ {id:'cas',t:'La muncă: caserola',n:yd?'Restul de la cina de aseară: '+yd.nume+' + salată':'2–3 ouă fierte, legume, 1 felie de pâine',k:yd?yd.kcal_adaptat_estimat+80+GARN(yd):350,c:'var(--plum)'},
+ {id:'gus',t:'Gustare după-amiază',n:'Un fruct, castraveți sau 100 g brânză de vaci',k:110,c:'var(--yel)'},
+ {id:'cina',t:'Cina în familie',n:dn?dn.nume+' · porția ta: '+dn.portie+' + salată'+(GARN(dn)?' + garnitură cât pumnul':''):'Alege cina',k:dn?dn.kcal_adaptat_estimat+80+GARN(dn):500,c:'var(--red)',dish:dn},
+ {id:'des',t:'Desertul de după cină',n:des.nume+' · '+des.portie,k:des.kcal,c:'var(--plum)',des:true}]}
+function eaten(k){const L=S.log[k];if(!L)return 0;return mealsFor(k).reduce((a,m)=>a+(L.items[m.id]==='da'?m.k:0),0)+(L.extras||[]).reduce((a,e)=>a+e.k,0)}
+function logged(k){const L=S.log[k];return L&&(Object.values(L.items||{}).some(Boolean)||(L.extras||[]).length)}
+function good(k,T){return logged(k)&&eaten(k)<=T+150}
+
+// ---------- render ----------
+let view='azi',dishFilter='toate';
+const $=s=>document.querySelector(s);
+function render(){
+ const has=!!S.profile;$('#nav').hidden=!has;$('#craveBtn').hidden=!has;
+ if(!has){renderProfile(true);return}
+ ensurePlan();
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+ ({azi:renderToday,mancaruri:renderDishes,progres:renderProgress,profil:()=>renderProfile(false)})[view]();
+}
+function ring(segs,T){const R=42,C=2*Math.PI*R;let off=0;const tot=Math.max(T,segs.reduce((a,s)=>a+s.k,0));
+ return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--line)" stroke-width="11"/>`+segs.map(s=>{const L=C*s.k/tot,o=off;off+=L;return `<circle class="seg" cx="50" cy="50" r="${R}" fill="none" stroke="${s.c}" stroke-width="11" stroke-dasharray="${Math.max(0,L-1.2)} ${C}" stroke-dashoffset="${-o}" transform="rotate(-90 50 50)"/>`}).join('')+`</svg>`}
+function renderToday(){
+ const t=dk(),{target,ph}=targets(),L=day(t),ms=mealsFor(t),E=eaten(t),now=new Date(),hm=now.getHours()*60+now.getMinutes();
+ const [ch,cm]=(S.profile.close||'21:00').split(':').map(Number),close=ch*60+cm;
+ const segs=ms.filter(m=>L.items[m.id]==='da').map(m=>({k:m.k,c:m.c})).concat((L.extras||[]).map(e=>({k:e.k,c:'var(--mute)'})));
+ const rest=target-E;
+ // absență
+ const lastLog=Object.keys(S.log).filter(k=>k<t&&logged(k)).sort().pop();const gap=lastLog?diffD(lastLog,t):0;
+ const g14=[...Array(14)].map((_,i)=>addD(t,i-13));
+ const tip=TIPS[diffD('2026-01-01',t)%TIPS.length];
+ let ban='';
+ if(gap>=3&&!logged(t))ban=`<div class="banner"><h3>Bine ai revenit</h3><p>Au trecut ${gap} zile. Nu e totul sau nimic: azi e o zi nouă și contează doar următoarea masă.</p>${S.profile.motiv?`<p><b>De ce ai început:</b> ${esc(S.profile.motiv)}</p>`:''}</div>`;
+ if(hm>=close||hm<300)ban+=`<div class="banner"><h3>Bucătăria e închisă</h3><p>Ceai, periaj de dinți, culcare. Dacă vine pofta, apasă „Am poftă”.</p></div>`;
+ else if(hm>=close-30)ban+=`<div class="banner warn"><h3>În ${close-hm} minute se închide bucătăria</h3><p>${L.items.des==='da'?'Desertul e bifat. Ceaiul e următorul.':'E momentul desertului planificat, apoi gata.'}</p></div>`;
+ $('#app').innerHTML=`
+ <div class="row"><div class="sp"><p class="mute" style="margin:0">${WD[now.getDay()]}, ${now.toLocaleDateString('ro-RO',{day:'numeric',month:'long'})}</p><h1>Farfuria zilei</h1></div><span class="pill">${esc(ph.name)} · ziua ${ph.day}</span></div>
+ ${ban}
+ <div class="card"><p style="margin:0;font:500 18px/1.4 Rubik,sans-serif">${esc(enc())}</p></div>
+ <div class="card hero"><div class="plate">${ring(segs,target)}<div class="c"><div class="big">${fmt(Math.abs(rest))}</div><div class="mute">${rest>=0?'kcal rămase':'kcal peste'}</div></div></div>
+ <div><p style="margin:0 0 6px"><b>${fmt(E)}</b> din <b>${fmt(target)}</b> kcal</p><p class="mute" style="margin:0 0 10px">${ph.key==='pauza'||ph.key==='men'?'Ținta e la menținere.':(S.profile.kcal?'Țintă fixă, setată de tine.':'Ținta are un deficit de ~'+(S.profile.def??500)+' kcal.')}</p>
+ <div class="days" title="Zile bune din ultimele 14">${g14.map(k=>`<span class="${good(k,target)?'g':''} ${k===t?'t':''}"></span>`).join('')}</div><p class="mute" style="margin:6px 0 0">${g14.filter(k=>good(k,target)).length} zile bune din 14</p></div></div>
+ <div class="card">${ms.map(m=>`<div class="meal"><button class="tick ${L.items[m.id]||''}" data-tick="${m.id}" aria-label="Bifează ${esc(m.t)}">${L.items[m.id]==='da'?'✓':L.items[m.id]==='nu'?'–':''}</button>
+ <div><h3>${esc(m.t)}</h3><div class="mute">${esc(m.n)}</div>${m.id==='cina'?`${m.dish?`<button class="ghost" data-cook="${m.dish.id}">Rețeta</button>`:''}<button class="ghost" data-go="mancaruri">Schimbă cina</button>`:''}${m.des?`<button class="ghost" data-des>Alt desert</button>`:''}</div><span class="kc">${fmt(m.k)}</span></div>`).join('')}
+ ${(L.extras||[]).map((e,i)=>`<div class="meal"><button class="tick" data-delx="${i}" aria-label="Șterge">✕</button><div><h3>${esc(e.n)}</h3><div class="mute">în afara planului</div></div><span class="kc">${fmt(e.k)}</span></div>`).join('')}
+ ${(()=>{const P=ms.reduce((a,m)=>a+m.k,0),R=target-P;return R>0?`<p class="mute" style="margin:10px 0 0">Planul de azi are ~${fmt(P)} kcal. Rezerva de ~${fmt(R)} kcal acoperă pâinea, un fruct în plus sau o porție puțin mai mare. Nu trebuie consumată.</p>`:''})()}
+ <div class="row" style="margin-top:10px"><button data-extra>+ Am mâncat altceva</button></div><p class="mute">Atinge cercul: o dată = mâncat, încă o dată = sărit.</p></div>
+ <div class="card"><h3>Greutatea de azi</h3><div class="row" style="margin-top:8px"><input id="wIn" type="number" inputmode="decimal" step="0.1" placeholder="ex. 92,4" value="${L.w??''}" style="flex:1"><button class="pri" id="wSave">Salvează</button></div><p class="mute">Media pe 7 zile: <b>${kg(avg7(t))}</b>. Cântarul zilnic sare; media nu minte.</p></div>
+ <div class="card"><p style="margin:0">${esc(tip[0])}</p><p class="mute" style="margin:6px 0 0">${esc(tip[1])}</p></div>`;
+}
+function renderDishes(){
+ const t=dk();const cats={toate:'Toate',noi:'Noi',zilnic:'Oricând',moderat:'2–3 pe săpt.',ocazional:'Rar',desert:'Deserturi'};
+ const col={zilnic:'var(--ok)',moderat:'var(--yel)',ocazional:'var(--red)',desert:'var(--plum)'};
+ const days=[...Array(7)].map((_,i)=>addD(t,i));
+ $('#app').innerHTML=`<h1>Cinele săptămânii</h1><p class="mute">O mâncare diferită în fiecare seară, din lista familiei, potrivită cu timpul tău: până la ${hm2(cook().wd)} în timpul săptămânii, ${hm2(cook().we)} în weekend. Schimbă orice zi.</p>
+ <div class="card"><table class="week"><tbody>${days.map(k=>`<tr><th style="width:34%">${k===t?'Azi':WD[pd(k).getDay()]}</th><td><select data-plan="${k}" aria-label="Cina ${k}">${DINNERS.map(d=>`<option value="${d.id}" ${S.plan[k]===d.id?'selected':''}>${esc(d.nume)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>
+ <div class="row" style="margin-top:10px"><button data-reshuffle>Propune altă săptămână</button><button data-shop class="pri">Lista de cumpărături</button></div></div>
+ <h2>Mâncărurile familiei</h2><div class="tabs">${Object.entries(cats).map(([k,v])=>`<button data-cat="${k}" class="${dishFilter===k?'on':''}">${v}</button>`).join('')}</div>
+ <div class="card">${DISHES.filter(d=>dishFilter==='toate'||(dishFilter==='noi'?d.nou:d.categorie===dishFilter)).map(d=>`<details class="dish"><summary><span class="dot" style="background:${col[d.categorie]}"></span><b class="sp">${esc(d.nume)}</b>${d.nou?'<span class="pill">nou</span>':''}${hidden(d.id)?'<span class="pill">scos din plan</span>':avoided(d)?'<span class="pill">evitat</span>':''}<span class="kc">~${d.kcal_adaptat_estimat}</span></summary>
+ ${d.seamana_cu?`<p class="mute" style="margin:6px 0">Seamănă cu: ${esc(d.seamana_cu)}</p>`:''}${recipeHTML(d)}
+ <div class="row" style="margin-top:8px"><button class="pri" data-cook="${d.id}">Gătește acum</button>${NOT_DINNER.includes(d.id)?'':`<button data-tonight="${d.id}">Asta e cina de azi</button>`}${NOT_DINNER.includes(d.id)?'':`<button class="ghost" data-hide="${d.id}">${hidden(d.id)?'Pune înapoi în plan':'Nu ne place'}</button>`}</div></details>`).join('')}</div><p class="mute">Caloriile sunt estimări aproximative pentru porția ta.</p>`;
+}
+function renderProgress(){
+ const t=dk(),p=S.profile,ws=weights(),{tdee,target,ph}=targets(),a=avg7(t),now=a??p.w0;
+ const a14=avg7(addD(t,-14));const rate=a&&a14?(a14-a)/2:null;
+ const lost=p.w0-now,toGo=now-p.goal;
+ let advice='';
+ if(rate!=null&&rate>now*0.01)advice=`<div class="banner warn"><h3>Slăbești prea repede</h3><p>Peste 1% pe săptămână crește foamea și riscul să renunți (Nutrition Bible). Adaugă ~200 kcal pe zi: o felie de pâine la caserolă sau o gustare în plus.</p></div>`;
+ else if(rate!=null&&rate<0.1&&ph.key==='slab'&&diffD(p.start,t)>=28)advice=`<div class="banner"><h3>Platou de 2 săptămâni</h3><p>Normal pe parcurs. Pe rând, nu toate deodată: verifică uleiul și porțiile de garnitură, apoi scade ~100 kcal (Nutrition Bible) sau adaugă 15 minute de mers.</p></div>`;
+ const cr=S.cravings.filter(c=>diffD(c.d,t)<14),cc={};cr.forEach(c=>cc[c.why]=(cc[c.why]||0)+1);const won=cr.filter(c=>c.ok).length;
+ $('#app').innerHTML=`<h1>Progres</h1>
+ <div class="card"><div class="grid2"><div><p class="mute" style="margin:0">Media pe 7 zile</p><div class="big">${kg(a)}</div></div><div><p class="mute" style="margin:0">${lost>=0?'Pierdut':'Câștigat'}</p><div class="big">${kg(Math.abs(lost))}</div></div></div>
+ <p class="mute">Start ${kg(p.w0)} · țintă ${kg(p.goal)}${toGo>0?` · mai ai ${kg(toGo)}`:''}${rate!=null?` · ritm ${rate.toFixed(2).replace('.',',')} kg/săpt.`:''}</p>
+ <div class="fig" id="chart"><svg></svg></div><p class="mute"><span class="dot" style="background:var(--mute)"></span>cântar zilnic <span class="dot" style="background:var(--red);margin-left:10px"></span>media pe 7 zile <span class="dot" style="background:var(--ok);margin-left:10px"></span>țintă</p></div>
+ ${advice}
+ <div class="card"><h3>${esc(ph.name)}</h3><p class="mute">${esc(ph.desc)}</p>${ph.left!=null?`<p style="margin:0">Ziua ${ph.day}, mai sunt ${ph.left} zile din fază.</p>`:''}<p class="mute">Ținta de azi: ${fmt(target)} kcal · menținerea ta: ~${fmt(tdee)} kcal</p></div>
+ <div class="card"><h3>Poftele din ultimele 14 zile</h3>${cr.length?`<p>${cr.length} pofte, din care <b>${won}</b> au trecut fără mâncare în plus.</p>${Object.entries(cc).map(([k,v])=>`<div class="row"><span class="sp">${esc(k)}</span><span class="kc">${v}</span></div><div class="bar" style="margin:4px 0 10px"><i style="width:${100*v/cr.length}%"></i></div>`).join('')}`:'<p class="mute">Nicio poftă notată încă. Folosește butonul „Am poftă” când vine.</p>'}</div>`;
+ const box=$('#chart'),svg=box.querySelector('svg');
+ const draw=()=>{const W=box.clientWidth,H=box.clientHeight;if(!W)return;if(ws.length<1){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="14">Notează greutatea pe ecranul Azi</text>`;return}
+  const pts=ws.slice(-90),k0=pts[0].k,span=Math.max(7,diffD(k0,pts[pts.length-1].k));const vals=pts.map(x=>x.w).concat([p.goal]);
+  let lo=Math.min(...vals)-0.5,hi=Math.max(...vals)+0.5;const l=34,r=8,tp=8,b=22;
+  const X=k=>l+(W-l-r)*diffD(k0,k)/span,Y=v=>tp+(H-tp-b)*(hi-v)/(hi-lo);
+  const av=pts.map(x=>({k:x.k,v:avg7(x.k)}));const step=(hi-lo)>6?2:(hi-lo)>3?1:0.5;let g='';
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v%1?v.toFixed(1):v}</text>`;
+  svg.innerHTML=g+`<line x1="${l}" x2="${W-r}" y1="${Y(p.goal)}" y2="${Y(p.goal)}" stroke="var(--ok)" stroke-dasharray="5 4" stroke-width="2"/>`+pts.map(x=>`<circle cx="${X(x.k)}" cy="${Y(x.w)}" r="3" fill="var(--mute)" opacity=".6"/>`).join('')+
+  `<polyline fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round" points="${av.map(x=>X(x.k)+','+Y(x.v)).join(' ')}"/>`+
+  `<text x="${l}" y="${H-4}" font-size="11" fill="var(--mute)">${pd(k0).toLocaleDateString('ro-RO',{day:'numeric',month:'short'})}</text><text x="${W-r}" y="${H-4}" text-anchor="end" font-size="11" fill="var(--mute)">${pd(pts[pts.length-1].k).toLocaleDateString('ro-RO',{day:'numeric',month:'short'})}</text>`};
+ const ro=new ResizeObserver(draw);ro.observe(box);
+}
+function recipeHTML(d){const r=d.reteta,c=cook(),miss=r.aparate.filter(a=>!c.ap.includes(a)),n=servOf(d.id);
+ return `<div class="rec"><p class="mute" style="margin:8px 0 4px">${hm2(r.timp_activ)} de lucru · ${hm2(r.timp_total)} în total · ${DIFN[r.dificultate]}${r.aparate.length?' · '+r.aparate.map(a=>APN[a]).join(', '):''}</p>
+ <h3 style="margin-top:12px">1. Număr de porții</h3><div class="row" style="margin:6px 0"><button data-serv="${d.id}|-1" aria-label="Mai puține porții">−</button><b style="font-size:20px;min-width:2ch;text-align:center">${n}</b><button data-serv="${d.id}|1" aria-label="Mai multe porții">+</button><span class="mute">${n!==r.portii?'cantitățile sunt recalculate':''}</span></div>
+ <h3 style="margin-top:12px">2. Ingrediente</h3><ul>${ingOf(d.id).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3 style="margin-top:12px">3. Pași</h3>${n!==r.portii?`<p class="mute" style="margin:4px 0">Pașii sunt scriși pentru ${r.portii} porții. Folosește cantitățile din listă; timpii de gătit rămân aproape la fel.</p>`:''}<ol>${r.pasi.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <h3 style="margin-top:12px">4. Porția ta</h3><p style="margin:6px 0">${esc(d.portie)} · <b>~${d.kcal_adaptat_estimat} kcal</b> <span class="mute">(față de ~${d.kcal_original_estimat} în varianta obișnuită)</span></p><p style="margin:6px 0"><b>Pune lângă:</b> ${esc(d.completare)}</p>
+ <h3 style="margin-top:12px">5. Sfaturi</h3><ul>${d.modificari.map(m=>`<li>${esc(m)}</li>`).join('')}${r.sfat?`<li>${esc(r.sfat)}</li>`:''}${r.alternativa?`<li>${miss.length?'<b>Nu ai '+esc(miss.map(a=>APN[a]).join(', '))+'?</b> ':''}${esc(r.alternativa)}</li>`:''}</ul></div>`}
+function chips(name,sel,cls){return `<div class="chips ${cls}">${Object.entries(TAGS).map(([k,v])=>`<label><input type="checkbox" name="${name}" value="${k}" ${sel.includes(k)?'checked':''}>${v}</label>`).join('')}</div>`}
+function renderProfile(first){
+ const p=S.profile||{sex:'m',age:'',h:'',w0:'',goal:'',act:1,motiv:'',close:'21:00',start:dk()};
+ const bmi=p.w0&&p.h?(p.w0/((p.h/100)**2)):null;
+ $('#app').innerHTML=`<h1>${first?'Hai să începem':'Profil'}</h1><p class="mute">${first?'Din datele astea calculez ținta de calorii (formula Harris-Benedict, ca în 30-Day Plan) cu un deficit moderat de ~500 kcal.':'Schimbările recalculează ținta imediat.'}</p>
+ <form id="pf" class="card"><div class="grid2"><div><label for="sex">Sex</label><select id="sex"><option value="m" ${p.sex==='m'?'selected':''}>Bărbat</option><option value="f" ${p.sex==='f'?'selected':''}>Femeie</option></select></div>
+ <div><label for="age">Vârsta</label><input id="age" type="number" inputmode="numeric" required min="16" max="90" value="${esc(p.age)}"></div>
+ <div><label for="h">Înălțimea (cm)</label><input id="h" type="number" inputmode="numeric" required min="130" max="220" value="${esc(p.h)}"></div>
+ <div><label for="w0">Greutatea de start (kg)</label><input id="w0" type="number" inputmode="decimal" step="0.1" required value="${esc(p.w0)}"></div>
+ <div><label for="goal">Greutatea țintă (kg)</label><input id="goal" type="number" inputmode="decimal" step="0.1" required value="${esc(p.goal)}"></div>
+ <div><label for="close">Bucătăria se închide la</label><input id="close" type="time" value="${esc(p.close)}"></div></div>
+ <label for="act">Activitate</label><select id="act">${ACTN.map((n,i)=>`<option value="${i}" ${+p.act===i?'selected':''}>${n}</option>`).join('')}</select>
+${(()=>{let info='';if(S.profile){const tg=targets(),fl=S.profile.sex==='f'?1200:1500;info=`<p class="mute" style="margin:6px 0 0">Menținerea ta estimată: <b>~${fmt(tg.tdee)} kcal</b>. Ținta de azi: <b>${fmt(tg.target)} kcal</b>.${S.profile.kcal&&S.profile.kcal<fl?' Atenție: sub '+fl+' kcal e greu de ținut și cărțile nu o recomandă fără medic.':''}</p>`}
+ return `<div class="grid2"><div><label for="def">Deficit zilnic</label><select id="def">${[250,300,400,500,600,750,1000].map(x=>`<option value="${x}" ${(p.def??500)===x?'selected':''}>${x} kcal</option>`).join('')}</select></div>
+ <div><label for="kcal">Sau țintă fixă (kcal)</label><input id="kcal" type="number" inputmode="numeric" min="800" max="5000" step="10" placeholder="automat" value="${esc(p.kcal||'')}"></div></div>${info}
+ <p class="mute" style="margin:4px 0 0">Cărțile recomandă un deficit de ~500 kcal. Ținta fixă, dacă o completezi, are prioritate față de deficit. În pauzele de dietă și la menținere aplicația folosește menținerea.</p>`})()}
+ <label for="motiv">De ce vrei să slăbești? Scrie cu cuvintele tale. Îți arăt asta când îți vine să renunți.</label><textarea id="motiv" placeholder="ex. Vreau să alerg cu copiii fără să gâfâi.">${esc(p.motiv)}</textarea>
+ <label for="start">Data de start</label><input id="start" type="date" value="${esc(p.start)}">
+ <h2>Gătitul</h2><p class="mute" style="margin:0">Planul de cine alege doar ce se potrivește cu timpul, aparatele și gusturile voastre.</p>
+ ${(()=>{const c=cook();return `<div class="grid2"><div><label for="lvl">Nivel la gătit</label><select id="lvl">${[1,2,3].map(i=>`<option value="${i}" ${c.lvl===i?'selected':''}>${LVL[i]}</option>`).join('')}</select></div>
+ <div><label for="wd">Timp seara (L–V)</label><select id="wd">${[20,30,45,60,90].map(i=>`<option value="${i}" ${c.wd===i?'selected':''}>până la ${hm2(i)}</option>`).join('')}</select></div>
+ <div><label for="we">Timp în weekend</label><select id="we">${[60,120,180,240].map(i=>`<option value="${i}" ${c.we===i?'selected':''}>până la ${hm2(i)}</option>`).join('')}</select></div></div>
+ <div class="grid2"><div><label for="fam">Porții de obicei</label><select id="fam">${[1,2,3,4,5,6,8].map(i=>`<option value="${i}" ${c.fam===i?'selected':''}>${i}</option>`).join('')}</select></div><div><label for="noi">Mâncăruri noi</label><select id="noi"><option value="1" ${c.noi?'selected':''}>Da, din când în când</option><option value="0" ${c.noi?'':'selected'}>Nu, doar ce știm</option></select></div></div>
+ <label>Ce aparate aveți</label><div class="chips">${Object.entries(APN).map(([k,v])=>`<label><input type="checkbox" name="ap" value="${k}" ${c.ap.includes(k)?'checked':''}>${v}</label>`).join('')}</div>
+ <label>Ingrediente preferate (apar mai des)</label>${chips('fav',c.fav,'')}
+ <label>Ingrediente de evitat (nu apar în plan)</label>${chips('no',c.no,'no')}`})()}
+ <div class="row" style="margin-top:14px"><button class="pri" type="button" id="pfGo">${first?'Pornește planul':'Salvează'}</button>${first?'<button type="button" id="imp">Am date din versiunea veche</button>':''}</div></form>
+ ${!first?`<div class="card"><h3>Ce faci când vine pofta</h3><p class="mute">Lista ta de activități fără mâncare, una pe rând (Choose You Now).</p><textarea id="acts">${esc(S.actions.join('\n'))}</textarea><div class="row" style="margin-top:8px"><button id="actsSave">Salvează lista</button></div></div>
+ <div class="card"><h3>Notificări</h3><p class="mute">La 12:00, 16:00 și 21:00 primești o încurajare, chiar dacă aplicația e închisă.</p><p id="pushSt" class="mute">${pushStatus()}</p><div class="row"><button class="pri" id="pushOn">Activează notificările</button><button id="pushTest">Notificare de test</button></div><div id="pushCode"></div></div>
+ <div class="card"><h3>Date</h3><p class="mute">Datele se salvează doar pe acest telefon. Copiază-le din când în când ca rezervă.${bmi?` IMC de start: ${bmi.toFixed(1).replace('.',',')}.`:''}</p><div class="row"><button id="copy">Copiază datele</button><button id="imp">Importă date</button>${p.reached?'<button id="unreach">Reia slăbirea</button>':''}</div><p class="mute" id="copyMsg"></p></div>`:''}`;
+}
+
+// ---------- modale ----------
+function modal(html){$('#modal').innerHTML=`<div class="modal" data-close><div class="sheet" role="dialog" aria-modal="true">${html}</div></div>`}
+function closeModal(){stopScan();$('#modal').innerHTML='';clearInterval(timerI);clearInterval(cookT)}
+let timerI=null,crave=null;
+function craveStep(step){const t=dk(),L=day(t),des=mealsFor(t).find(m=>m.id==='des');
+ if(step==='start'){crave={d:t,why:null,ok:false};modal(`<h2 style="margin-top:0">Ce simți acum?</h2><p class="mute">Testul țelinei: ți-ar fi poftă de un măr sau de un castravete? Dacă nu, e poftă, nu foame.</p><div class="opts">${['Foame reală','Poftă de dulce','Plictiseală','Oboseală','Stres sau supărare'].map(w=>`<button data-why="${w}">${w}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button class="ghost" data-close>Închide</button></div>`);return}
+ if(step==='hunger'){const open=new Date().getHours()*60+new Date().getMinutes()<(S.profile.close||'21:00').split(':').reduce((h,m)=>h*60+ +m);
+  modal(`<h2 style="margin-top:0">E foame reală. E în regulă.</h2><p>${L.items.des!=='da'&&open?`Mănâncă acum desertul planificat: <b>${esc(des.n)}</b> (${des.k} kcal). E deja în buget.`:'Un iaurt grecesc simplu sau un castravete, apoi bucătăria se închide.'}</p><p class="mute">Mâine pune mai multă proteină la cină și la caserolă: foamea de seară vine des dintr-o zi cu prea puțină mâncare.</p><div class="opts">${L.items.des!=='da'?'<button data-eatdes class="pri">Am mâncat desertul</button>':''}<button data-close>Închide</button></div>`);return}
+ if(step==='acts'){const extra=crave.why==='Oboseală'?'<p><b>Oboseala se tratează cu somn, nu cu zahăr.</b> Dacă poți, culcă-te mai devreme azi (30-Day Plan).</p>':'';
+  modal(`<h2 style="margin-top:0">10 minute, apoi mai vedem</h2>${extra}<p class="mute">Alege ceva de pe lista ta. Pofta crește și scade ca un val; de obicei trece în 10–20 de minute.</p><div class="opts">${S.actions.map(a=>`<button data-act>${esc(a)}</button>`).join('')}</div>`);return}
+ if(step==='timer'){let s=600;modal(`<h2 style="margin-top:0">Fă-o acum</h2><div class="timer" id="tm">10:00</div><div class="opts"><button data-after class="pri">Gata, am terminat</button></div>`);
+  clearInterval(timerI);timerI=setInterval(()=>{s--;const e=$('#tm');if(!e||s<0){clearInterval(timerI);if(e)craveStep('after');return}e.textContent=pad(Math.floor(s/60))+':'+pad(s%60)},1000);return}
+ if(step==='after'){clearInterval(timerI);modal(`<h2 style="margin-top:0">A trecut pofta?</h2><div class="opts"><button data-won class="pri">Da, a trecut</button><button data-lost>Nu, încă e acolo</button></div>`);return}
+ if(step==='won'){crave.ok=true;S.cravings.push(crave);save();modal(`<h2 style="margin-top:0">Bravo.</h2><p>Fiecare poftă trecută așa o face pe următoarea mai slabă. A fost notată la Progres.</p><div class="opts"><button data-close class="pri">Închide</button></div>`);return}
+ if(step==='lost'){S.cravings.push(crave);save();modal(`<h2 style="margin-top:0">Atunci o porție mică, planificată</h2><p>${L.items.des!=='da'?`Mănâncă desertul de azi: <b>${esc(des.n)}</b>, pe farfurie, așezat la masă.`:'Un pătrățel de ciocolată neagră (~50 kcal), pe farfurie, și gata (Nutrition Bible).'}</p><p class="mute">Nu e un eșec. Interdicțiile totale cresc poftele.</p><div class="opts">${L.items.des!=='da'?'<button data-eatdes class="pri">Am mâncat desertul</button>':'<button data-choc class="pri">Am mâncat ciocolata</button>'}<button data-close>Închide</button></div>`)}
+}
+
+let cookT=null,cookS=null;
+function cookStep(id,i){const d=byId[id],r=d.reteta,n=r.pasi.length;clearInterval(cookT);
+ if(i<0){modal(`<p class="mute" style="margin:0">${hm2(r.timp_total)} · ${servOf(id)} porții · ${DIFN[r.dificultate]}</p><h2 style="margin-top:4px">${esc(d.nume)}</h2><p><b>Pregătește întâi tot pe masă:</b></p><div class="shop">${ingOf(id).map(x=>`<label><input type="checkbox">${esc(x)}</label>`).join('')}</div>${r.sfat?`<p><b>Sfat:</b> ${esc(r.sfat)}</p>`:''}${cook().lvl===1?'<p class="mute">Citește toți pașii o dată înainte să începi. Taie și cântărește tot înainte să aprinzi focul.</p>':''}<p class="mute">Porția ta: ${esc(d.portie)}</p><div class="row"><button data-close>Închide</button><span class="sp"></span><button class="pri" data-cstep="${id}|0">Începe</button></div>`);return}
+ if(i>=n){modal(`<h2 style="margin-top:0">Poftă bună!</h2><p>Pune-ți porția: <b>${esc(d.portie)}</b>, cu ${esc(d.completare.toLowerCase())}.</p><p>${NOT_DINNER.includes(id)?'':'Acum pune deoparte caserola ta de mâine, înainte să se servească la masă.'}</p><div class="opts"><button class="pri" data-close>Gata</button></div>`);return}
+ const st=r.pasi[i],mm=st.match(/(\d+)(?:–\d+)?\s*min/);
+ modal(`<div class="row"><span class="mute sp">${esc(d.nume)} · pasul ${i+1} din ${n}</span><button class="ghost" data-close>Închide</button></div><div class="bar"><i style="width:${100*(i+1)/n}%"></i></div><p class="step">${esc(st)}</p>${mm?`<div class="timer" id="ct">${pad(+mm[1])}:00</div><div class="row" style="justify-content:center;margin-bottom:12px"><button data-ctimer="${mm[1]}">Pornește timerul de ${mm[1]} min</button></div>`:''}<div class="row"><button data-cstep="${id}|${i-1}">Înapoi</button><span class="sp"></span><button class="pri" data-cstep="${id}|${i+1}">${i+1<n?'Pasul următor':'Am terminat'}</button></div>`)}
+function beep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.4,.8].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.25)})}catch(e){}}
+const BASICS=['Iaurt grecesc 2% (~1 kg pe săptămână, pentru dimineți și deserturi)','Ouă (cel puțin 10)','Fructe pentru gustări','Roșii, castraveți, varză albă: salata de la fiecare cină','Murături','Ceai pentru seară','Caserole pentru muncă'];
+function shopItems(){const t=dk(),ids=[...new Set([...Array(7)].map((_,i)=>S.plan[addD(t,i)]).filter(Boolean))];return ids.map(id=>({id,d:byId[id]}))}
+function renderShop(){const S2=S.shop||(S.shop={});const it=shopItems();
+ modal(`<div class="row"><h2 class="sp" style="margin:0">Lista de cumpărături</h2><button class="ghost" data-close>Închide</button></div><p class="mute">Pentru cinele din următoarele 7 zile, cu numărul de porții ales la fiecare rețetă. Bifează ce ai deja sau ce ai luat.</p>
+ <div class="shop"><h3 style="margin:12px 0 4px">De bază pentru plan</h3>${BASICS.map((x,i)=>`<label><input type="checkbox" data-shopi="b|${i}" ${S2['b|'+i]?'checked':''}>${esc(x)}</label>`).join('')}
+ ${it.map(({id,d})=>`<h3 style="margin:16px 0 4px">${esc(d.nume)} <span class="mute">· ${servOf(id)} porții</span></h3>${ingOf(id).map((x,i)=>`<label><input type="checkbox" data-shopi="${id}|${i}" ${S2[id+'|'+i]?'checked':''}>${esc(x)}</label>`).join('')}`).join('')}</div>
+ <div class="row" style="margin-top:14px"><button data-shopcopy class="pri">Copiază lista</button><button data-shopclr>Debifează tot</button></div><p class="mute" id="shopMsg"></p>`)}
+const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let FOODS=[];fetch('foods.json').then(r=>r.json()).then(j=>FOODS=j).catch(()=>{});
+const SN={list:[],item:null,stream:null,reader:null,timer:null};
+function stopScan(){try{clearInterval(SN.timer);SN.reader&&SN.reader.reset&&SN.reader.reset();SN.stream&&SN.stream.getTracks().forEach(t=>t.stop())}catch(e){}SN.stream=null;SN.reader=null}
+function resHTML(arr,start){return arr.map((f,i)=>`<button data-food="${start+i}"><span class="sp">${esc(f.n)}${f.b?` <small>${esc(f.b)}</small>`:''}<br><small>${esc(f.p||'')}</small></span><span class="kc">${Math.round(f.k)} kcal/100 g</span></button>`).join('')}
+function searchLocal(q){const nq=norm(q).trim();const my=Object.values(S.myfoods||{}).sort((a,b)=>(b.t||0)-(a.t||0));
+ if(!nq)return my.slice(0,6).concat(FOODS.slice(0,0));
+ return my.filter(f=>norm(f.n).includes(nq)).concat(FOODS.filter(f=>norm(f.n).includes(nq))).slice(0,20)}
+function drawRes(){const q=$('#sq')?$('#sq').value:'';SN.list=searchLocal(q);const box=$('#sres');if(!box)return;
+ box.innerHTML=(SN.list.length?(q?'':'<p class="mute" style="margin:8px 0 0">Folosite recent</p>')+resHTML(SN.list,0):(q?'<p class="mute">Nu am găsit în lista mea. Caută online sau scanează.</p>':''))+(q?'<div id="offres"></div><button data-offs style="margin-top:8px;width:100%">Caută „'+esc(q)+'” în Open Food Facts</button>':'')}
+async function offSearch(){const q=$('#sq').value.trim();const box=$('#offres');if(!q||!box)return;box.innerHTML='<p class="mute">Caut online…</p>';
+ try{const r=await fetch('https://world.openfoodfacts.org/cgi/search.pl?search_terms='+encodeURIComponent(q)+'&search_simple=1&json=1&page_size=15&fields=code,product_name,brands,nutriments,serving_quantity');const j=await r.json();
+  const arr=(j.products||[]).map(offItem).filter(Boolean);const st=SN.list.length;SN.list=SN.list.concat(arr);box.innerHTML=arr.length?'<p class="mute" style="margin:8px 0 0">Din Open Food Facts</p>'+resHTML(arr,st):'<p class="mute">Nimic online. Introdu valorile de pe etichetă.</p><button data-manual style="width:100%">Introdu de pe etichetă</button>'}
+ catch(e){box.innerHTML='<p class="mute">Nu am putut căuta online (ești offline?).</p>'}}
+function offItem(p){if(!p)return null;const n=p.nutriments||{};let k=n['energy-kcal_100g'];if(k==null&&n.energy_100g!=null)k=n.energy_100g/4.184;if(k==null||!p.product_name)return null;const g=parseFloat(p.serving_quantity)||100;return{n:p.product_name,b:p.brands||'',k:+k,g,p:p.serving_quantity?'porție: '+Math.round(g)+' g':'100 g',code:p.code||''}}
+function updK(){const g=+$('#sg').value||0,k=+String($('#sk').value).replace(',','.')||0;$('#skc').textContent=Math.round(k*g/100)}
+async function lookup(code){modal(`<h2 style="margin-top:0">Caut produsul…</h2><p class="mute">Cod ${esc(code)}</p>`);
+ const mine=S.myfoods&&S.myfoods[code];if(mine){snack('qty',mine);return}
+ try{const r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=code,product_name,brands,nutriments,serving_quantity');const j=await r.json();const it=j.status===1&&offItem(j.product);if(it){it.code=code;snack('qty',it);return}}catch(e){}
+ snack('manual',{code,miss:true})}
+function loadZX(){return window.ZXing?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='vendor/zxing.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+async function startScan(){const v=$('#vid'),msg=$('#scanMsg');try{
+ if('BarcodeDetector' in window){const det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});SN.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});v.srcObject=SN.stream;await v.play();
+  SN.timer=setInterval(async()=>{try{const c=await det.detect(v);if(c.length){const code=c[0].rawValue;stopScan();lookup(code)}}catch(e){}},300);return}
+ await loadZX();SN.reader=new ZXing.BrowserMultiFormatReader();SN.reader.decodeFromConstraints({video:{facingMode:'environment'}},v,(res)=>{if(res){const code=res.getText();stopScan();lookup(code)}})}
+ catch(e){msg.textContent='Nu pot porni camera. Verifică permisiunea pentru cameră sau fă o poză codului.'}}
+async function scanFile(f){const msg=$('#scanMsg');msg.textContent='Citesc poza…';try{await loadZX();const url=URL.createObjectURL(f);const r=new ZXing.BrowserMultiFormatReader();const res=await r.decodeFromImageUrl(url);URL.revokeObjectURL(url);stopScan();lookup(res.getText())}catch(e){msg.textContent='Nu am găsit un cod de bare în poză. Încearcă mai aproape și cu lumină bună.'}}
+function snack(step,item){stopScan();
+ if(step==='search'){modal(`<div class="row"><h2 class="sp" style="margin:0">Ce ai mâncat în plus?</h2><button class="ghost" data-close>Închide</button></div><div class="row" style="margin-top:12px"><button class="pri" data-scan>Scanează codul de bare</button><button data-manual>Introdu de pe etichetă</button></div><label for="sq">Sau caută un aliment</label><input id="sq" placeholder="ex. biscuiți, măr, covrig" autocomplete="off"><div id="sres" class="res"></div><details style="margin-top:14px"><summary class="mute">Doar o estimare rapidă</summary><input id="xn" placeholder="ce ai mâncat" style="margin-top:8px"><div class="row" style="margin-top:8px">${[50,100,200,300,500].map(k=>`<button data-xk="${k}">${k}</button>`).join('')}</div></details>`);drawRes();$('#sq').addEventListener('input',drawRes);return}
+ if(step==='scan'){modal(`<div class="row"><h2 class="sp" style="margin:0">Scanează codul de bare</h2><button class="ghost" data-close>Închide</button></div><p class="mute">Ține codul în mijlocul imaginii, la 10–15 cm.</p><video id="vid" playsinline muted></video><p class="mute" id="scanMsg"></p><label class="btn" style="display:inline-flex;align-items:center;color:var(--ink);font-size:16px;margin-top:6px">Sau fă o poză codului<input type="file" accept="image/*" capture="environment" id="scanFile" hidden></label>`);$('#scanFile').addEventListener('change',e=>{const f=e.target.files[0];if(f)scanFile(f)});startScan();return}
+ if(step==='manual'){SN.item={n:'',k:'',g:100,code:item.code||''};modal(`<h2 style="margin-top:0">${item.miss?'Produsul nu e în bază':'Valorile de pe etichetă'}</h2><p class="mute">${item.miss?'Nu l-am găsit în Open Food Facts. ':''}Uită-te pe etichetă la „Valoare energetică / 100 g”, numărul cu kcal. Îl salvez pentru data viitoare.</p>${qtyForm(SN.item)}`);updK();return}
+ if(step==='qty'){SN.item=item;modal(`<h2 style="margin-top:0">${esc(item.n)}</h2>${item.b?`<p class="mute" style="margin:0">${esc(item.b)}</p>`:''}${qtyForm(item)}`);updK()}}
+function qtyForm(it){return `<label for="sn">Nume</label><input id="sn" value="${esc(it.n)}" placeholder="ex. biscuiți cu unt"><div class="grid2"><div><label for="sk">kcal la 100 g</label><input id="sk" type="number" inputmode="decimal" value="${it.k!==''?Math.round(it.k):''}"></div><div><label for="sg">Cât ai mâncat (g)</label><input id="sg" type="number" inputmode="numeric" value="${Math.round(it.g||100)}"></div></div>
+ ${it.p&&it.g?`<div class="row" style="margin-top:8px">${[[.5,'½ porție'],[1,'1 porție'],[2,'2 porții']].map(([f,l])=>`<button data-portion="${f}">${l}</button>`).join('')}<span class="mute">${esc(it.p)}</span></div>`:''}
+ <p style="font-size:22px;margin:14px 0"><b id="skc">0</b> kcal</p><div class="row"><button class="pri" data-sadd>Adaugă</button><button data-close>Renunță</button></div>`}
+document.addEventListener('input',e=>{if(e.target.id==='sg'||e.target.id==='sk')updK()});
+function pushStatus(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return 'Pe acest telefon notificările merg doar după instalare: pune aplicația pe ecranul principal și deschide-o de acolo.';if(typeof Notification!=='undefined'&&Notification.permission==='denied')return 'Notificările sunt blocate din setările telefonului pentru această aplicație.';return S.pushCode?'Notificările sunt activate pe acest telefon.':'Notificările nu sunt încă activate.'}
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
+async function pushOn(){const st=$('#pushSt');try{if(!('serviceWorker' in navigator)||!('PushManager' in window)){st.textContent=pushStatus();return}
+ const perm=await Notification.requestPermission();if(perm!=='granted'){st.textContent='Fără permisiune nu pot trimite notificări. O poți da din setările telefonului.';return}
+ const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+ const code=btoa(unescape(encodeURIComponent(JSON.stringify({s:sub.toJSON(),start:S.profile.start}))));S.pushCode=code;save();st.textContent=pushStatus();
+ $('#pushCode').innerHTML=`<p style="margin:12px 0 6px"><b>Ultimul pas:</b> copiază codul de mai jos și trimite-mi-l în chat. Îl pun în serviciul care trimite notificările.</p><textarea id="pushTxt" readonly style="min-height:90px;font-size:12px">${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="pri" id="pushCopy">Copiază codul</button></div><p class="mute" id="pushMsg"></p>`}
+ catch(e){st.textContent='Nu am putut activa notificările: '+(e&&e.message||e)}}
+async function pushTest(){try{const reg=await navigator.serviceWorker.ready;if(Notification.permission!=='granted'){await Notification.requestPermission()}await reg.showNotification('Farfuria zilei',{body:enc(),icon:'icon-192.png',badge:'icon-192.png'});$('#pushSt').textContent='Notificarea de test a fost trimisă.'}catch(e){$('#pushSt').textContent='Notificarea de test nu a mers: '+(e&&e.message||e)}}
+// ---------- evenimente ----------
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-close]');if(!b)return;const d=b.dataset,t=dk(),L=day(t);
+ if('close' in d&&(b.tagName==='BUTTON'||e.target===b)){clearInterval(cookT);closeModal();return}
+ if(d.cook){cookStep(d.cook,-1);return}
+ if(d.serv){const[id,dl]=d.serv.split('|');const n=Math.min(20,Math.max(1,servOf(id)+ +dl));(S.serv||(S.serv={}))[id]=n;save();const det=b.closest('details');const open=det&&det.open;render();if(open){const dd=[...document.querySelectorAll('details.dish')].find(x=>x.querySelector('[data-cook="'+id+'"]'));if(dd){dd.open=true;dd.querySelector('[data-serv="'+d.serv+'"]')?.focus()}}return}
+ if(d.hide){S.hidden=S.hidden||{};if(S.hidden[d.hide])delete S.hidden[d.hide];else{S.hidden[d.hide]=true;const t=dk();Object.keys(S.plan).forEach(k=>{if(S.plan[k]===d.hide&&(k>t||(k===t&&!(S.log[t]&&S.log[t].items.cina))))delete S.plan[k]})}save();const id=d.hide;render();const dd=[...document.querySelectorAll('details.dish')].find(x=>x.querySelector('[data-cook="'+id+'"]'));if(dd)dd.open=true;return}
+ if(d.cstep){const[id,i]=d.cstep.split('|');cookStep(id,+i);return}
+ if(d.ctimer){let s=+d.ctimer*60;clearInterval(cookT);b.textContent='Timer pornit';b.disabled=true;cookT=setInterval(()=>{s--;const e=$('#ct');if(!e){clearInterval(cookT);return}e.textContent=pad(Math.floor(s/60))+':'+pad(s%60);if(s<=0){clearInterval(cookT);e.textContent='Gata!';beep()}},1000);return}
+ if('shop' in d){renderShop();return}
+ if('shopclr' in d){S.shop={};save();renderShop();return}
+ if('shopcopy' in d){const S2=S.shop||{};const lines=['De bază:',...BASICS.filter((x,i)=>!S2['b|'+i]).map(x=>'- '+x)];shopItems().forEach(({id,d:dd})=>{const L2=ingOf(id).filter((x,i)=>!S2[id+'|'+i]);if(L2.length)lines.push('',dd.nume+':',...L2.map(x=>'- '+x))});navigator.clipboard?.writeText(lines.join('\n')).then(()=>$('#shopMsg').textContent='Lista e copiată. O poți lipi în WhatsApp sau în Note.',()=>$('#shopMsg').textContent='Copierea nu a mers în acest browser.');return}
+ if(d.tick){const s=L.items[d.tick];L.items[d.tick]=!s?'da':s==='da'?'nu':undefined;save();render()}
+ else if(d.go){location.hash=d.go}
+ else if('des' in d){const cur=mealsFor(t).find(m=>m.id==='des');const i=DESSERTS.findIndex(x=>cur.n.startsWith(x.nume));L.des=DESSERTS[(i+1)%DESSERTS.length].id;save();render()}
+ else if('extra' in d){snack('search')}
+ else if(d.food!=null){snack('qty',SN.list[+d.food])}
+ else if('scan' in d){snack('scan')}
+ else if('manual' in d){snack('manual',{code:d.manual||''})}
+ else if('offs' in d){offSearch()}
+ else if(d.portion){const g=$('#sg');g.value=Math.round(SN.item.g*+d.portion);updK()}
+ else if('sadd' in d){const it=SN.item,g=+$('#sg').value||0,k100=+String($('#sk').value).replace(',','.')||0,n=($('#sn').value||it.n).trim();if(!g||!k100)return;const k=Math.round(k100*g/100);(L.extras||(L.extras=[])).push({n:n+' ('+g+' g)',k,g});S.myfoods=S.myfoods||{};const key=it.code||('n:'+norm(n));S.myfoods[key]={n,k:k100,g,p:g+' g',code:it.code||'',t:Date.now()};save();stopScan();closeModal();render()}
+ else if(d.xk){(L.extras||(L.extras=[])).push({n:($('#xn')&&$('#xn').value.trim())||'Altceva',k:+d.xk});save();closeModal();render()}
+ else if(d.delx){L.extras.splice(+d.delx,1);save();render()}
+ else if(b.id==='wSave'){const v=parseFloat(String($('#wIn').value).replace(',','.'));if(v>30&&v<300){L.w=v;const a=avg7(t);if(!S.profile.reached&&a&&a<=S.profile.goal){S.profile.reached=t}save();render()}}
+ else if(d.cat){dishFilter=d.cat;render()}
+ else if('reshuffle' in d){for(let i=0;i<7;i++){const k=addD(t,i);if(i||!L.items.cina)delete S.plan[k]}save();render()}
+ else if(d.tonight){S.plan[t]=d.tonight;save();location.hash='azi'}
+ else if(b.id==='craveBtn')craveStep('start');
+ else if(d.why){crave.why=d.why;craveStep(d.why==='Foame reală'?'hunger':'acts')}
+ else if('act' in d)craveStep('timer');
+ else if('after' in d)craveStep('after');
+ else if('won' in d)craveStep('won');
+ else if('lost' in d)craveStep('lost');
+ else if('eatdes' in d){L.items.des='da';if(crave&&!S.cravings.includes(crave))S.cravings.push(crave);save();closeModal();render()}
+ else if('choc' in d){(L.extras||(L.extras=[])).push({n:'Ciocolată neagră, un pătrățel',k:50});save();closeModal();render()}
+ else if(b.id==='actsSave'){S.actions=$('#acts').value.split('\n').map(s=>s.trim()).filter(Boolean);if(!S.actions.length)S.actions=DEF_ACTIONS.slice();save();b.textContent='Salvat'}
+ else if(b.id==='imp'){modal(`<h2 style="margin-top:0">Importă datele</h2><p class="mute">În versiunea veche (cea din Claude): Profil → Date → Copiază datele. Apoi lipește aici.</p><textarea id="impT" style="min-height:160px"></textarea><div class="row" style="margin-top:10px"><button class="pri" id="impGo">Importă</button><button data-close>Renunță</button></div><p class="mute" id="impMsg"></p>`)}
+ else if(b.id==='impGo'){try{const o=JSON.parse($('#impT').value);if(!o||typeof o!=='object'||!o.log)throw 0;S=Object.assign({profile:null,log:{},plan:{},cravings:[],actions:DEF_ACTIONS.slice()},o);save();closeModal();location.hash='azi';route()}catch(e){$('#impMsg').textContent='Textul nu pare să fie o copie a datelor. Copiază din nou din versiunea veche.'}}
+ else if(b.id==='pushOn')pushOn();
+ else if(b.id==='pushTest')pushTest();
+ else if(b.id==='pushCopy'){navigator.clipboard?.writeText($('#pushTxt').value).then(()=>$('#pushMsg').textContent='Copiat. Trimite-mi codul în chat.',()=>{$('#pushTxt').select();$('#pushMsg').textContent='Selectează textul și copiază-l manual.'})}
+ else if(b.id==='copy'){navigator.clipboard?.writeText(JSON.stringify(S)).then(()=>$('#copyMsg').textContent='Copiat.',()=>$('#copyMsg').textContent='Copierea nu a mers în acest browser.')}
+ else if(b.id==='pfGo')saveProfile();
+ else if(b.id==='unreach'){delete S.profile.reached;save();render()}
+});
+document.addEventListener('change',e=>{const k=e.target.dataset.plan;if(k){S.plan[k]=e.target.value;save()}const si=e.target.dataset.shopi;if(si){(S.shop||(S.shop={}))[si]=e.target.checked;save()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='pf')saveProfile()});
+function saveProfile(){const f=$('#pf');if(f&&f.reportValidity&&!f.reportValidity())return;const v=id=>$('#'+id).value;const num=id=>parseFloat(String(v(id)).replace(',','.'));
+ const old=S.profile||{};S.profile={...old,sex:v('sex'),age:+v('age'),h:+v('h'),w0:num('w0'),goal:num('goal'),act:+v('act'),def:+v('def')||500,kcal:num('kcal')||null,motiv:v('motiv').trim(),close:v('close')||'21:00',start:v('start')||dk()};
+ const ck=n=>[...document.querySelectorAll('input[name='+n+']:checked')].map(x=>x.value);const nc={lvl:+v('lvl'),wd:+v('wd'),we:+v('we'),ap:ck('ap'),no:ck('no'),fav:ck('fav'),fam:+v('fam')||4,noi:v('noi')==='1'};
+ const oc=Object.assign({},DEF_COOK,old.cook||{});if(['lvl','wd','we','ap','no','fav','noi'].some(k=>JSON.stringify(nc[k])!==JSON.stringify(oc[k]))){const t=dk();Object.keys(S.plan).forEach(k=>{if(k>t||(k===t&&!(S.log[t]&&S.log[t].items.cina)))delete S.plan[k]})}
+ S.profile.cook=nc;
+ if(!old.w0){day(S.profile.start).w=S.profile.w0}save();view='azi';location.hash='azi';render()}
+function route(){const h=location.hash.slice(1);view=['azi','mancaruri','progres','profil'].includes(h)?h:'azi';closeModal();render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();
+setInterval(()=>{const a=document.activeElement;if(S.profile&&view==='azi'&&!$('#modal').innerHTML&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()},60000);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e))}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+</script></body></html>
