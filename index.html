@@ -2453,9 +2453,25 @@ function qtyForm(it){return `<label for="sn">Nume</label><input id="sn" value="$
  ${it.p&&it.g?`<div class="row" style="margin-top:8px">${[[.5,'½ porție'],[1,'1 porție'],[2,'2 porții']].map(([f,l])=>`<button data-portion="${f}">${l}</button>`).join('')}<span class="mute">${esc(it.p)}</span></div>`:''}
  <p style="font-size:22px;margin:14px 0"><b id="skc">0</b> kcal</p><div class="row"><button class="pri" data-sadd>Adaugă</button><button data-close>Renunță</button></div>`}
 document.addEventListener('input',e=>{if(e.target.id==='sg'||e.target.id==='sk')updK()});
-function pushStatus(){if(!('serviceWorker' in navigator)||!('PushManager' in window))return 'Pe acest telefon notificările merg doar după instalare: pune aplicația pe ecranul principal și deschide-o de acolo.';if(typeof Notification!=='undefined'&&Notification.permission==='denied')return 'Notificările sunt blocate din setările telefonului pentru această aplicație.';return S.pushCode?'Notificările sunt activate pe acest telefon.':'Notificările nu sunt încă activate.'}
+const CAP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const LN=CAP&&window.Capacitor.Plugins?window.Capacitor.Plugins.LocalNotifications:null;
+let MSG=null;fetch('messages.json').then(r=>r.json()).then(j=>{MSG=j;if(LN&&S.notifOn)scheduleLocal()}).catch(()=>{});
+const doy=k=>{const d=pd(k);return Math.round((d-new Date(d.getFullYear(),0,0))/864e5)};
+function msgFor(k,slot){const dn=diffD(S.profile.start,k)+1,R=MSG['12'].rotatie;
+ if(slot===12)return{title:dn>0?'Ziua '+dn:'Farfuria zilei',body:MSG['12'].zile[String(dn)]||R[((dn%R.length)+R.length)%R.length]};
+ if(slot===16)return{title:'Gustarea de după-amiază',body:MSG['16'][doy(k)%MSG['16'].length]};
+ return{title:'Bucătăria se închide',body:MSG['21'][doy(k)%MSG['21'].length]}}
+async function scheduleLocal(){if(!LN||!MSG||!S.profile)return;try{
+ const pend=await LN.getPending();if(pend&&pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+ const now=new Date(),list=[];for(let i=0;i<45;i++){const k=addD(dk(),i);for(const h of [12,16,21]){const at=pd(k);at.setHours(h,0,0,0);if(at<=now)continue;const m=msgFor(k,h);
+  list.push({id:Number(k.replace(/-/g,'').slice(2))*100+h,title:m.title,body:m.body,channelId:'farfuria',schedule:{at,allowWhileIdle:true}})}}
+ await LN.schedule({notifications:list})}catch(e){console.warn(e)}}
+function pushStatus(){if(CAP)return S.notifOn?'Notificările sunt activate: 12:00, 16:00 și 21:00. Se reînnoiesc singure la fiecare deschidere a aplicației.':'Notificările nu sunt încă activate.';if(!('serviceWorker' in navigator)||!('PushManager' in window))return 'Pe acest telefon notificările merg doar după instalare: pune aplicația pe ecranul principal și deschide-o de acolo.';if(typeof Notification!=='undefined'&&Notification.permission==='denied')return 'Notificările sunt blocate din setările telefonului pentru această aplicație.';return S.pushCode?'Notificările sunt activate pe acest telefon.':'Notificările nu sunt încă activate.'}
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
-async function pushOn(){const st=$('#pushSt');try{if(!('serviceWorker' in navigator)||!('PushManager' in window)){st.textContent=pushStatus();return}
+async function pushOn(){const st=$('#pushSt');if(CAP){try{if(!LN)throw new Error('lipsește modulul de notificări');const pr=await LN.requestPermissions();if(pr.display!=='granted'){st.textContent='Fără permisiune nu pot trimite notificări. O poți da din Setări → Aplicații → Farfuria → Notificări.';return}
+ try{await LN.createChannel({id:'farfuria',name:'Încurajări',description:'Mesajele de la 12, 16 și 21',importance:4,visibility:1})}catch(e){}
+ S.notifOn=true;save();await scheduleLocal();st.textContent=pushStatus()}catch(e){st.textContent='Nu am putut activa notificările: '+(e&&e.message||e)}return}
+ try{if(!('serviceWorker' in navigator)||!('PushManager' in window)){st.textContent=pushStatus();return}
  const perm=await Notification.requestPermission();if(perm!=='granted'){st.textContent='Fără permisiune nu pot trimite notificări. O poți da din setările telefonului.';return}
  const reg=await navigator.serviceWorker.ready;
  if(!S.vapid){const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);const raw=new Uint8Array(await crypto.subtle.exportKey('raw',kp.publicKey));const jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);S.vapid={pub:btoa(String.fromCharCode(...raw)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:jwk.d};save()}
@@ -2465,7 +2481,8 @@ async function pushOn(){const st=$('#pushSt');try{if(!('serviceWorker' in naviga
  const code=btoa(unescape(encodeURIComponent(JSON.stringify({s:sub.toJSON(),start:S.profile.start,v:S.vapid.d}))));S.pushCode=code;save();st.textContent=pushStatus();
  $('#pushCode').innerHTML=`<p style="margin:12px 0 6px"><b>Ultimul pas:</b> copiază codul de mai jos și pune-l pe GitHub ca secret cu numele <b>PUSH_CODES</b> (pașii sunt în chat). Codul e personal: nu-l trimite altcuiva.</p><textarea id="pushTxt" readonly style="min-height:90px;font-size:12px">${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="pri" id="pushCopy">Copiază codul</button></div><p class="mute" id="pushMsg"></p>`}
  catch(e){st.textContent='Nu am putut activa notificările: '+(e&&e.message||e)}}
-async function pushTest(){try{const reg=await navigator.serviceWorker.ready;if(Notification.permission!=='granted'){await Notification.requestPermission()}await reg.showNotification('Farfuria zilei',{body:enc(),icon:'icon-192.png',badge:'icon-192.png'});$('#pushSt').textContent='Notificarea de test a fost trimisă.'}catch(e){$('#pushSt').textContent='Notificarea de test nu a mers: '+(e&&e.message||e)}}
+async function pushTest(){if(CAP){try{if(!S.notifOn){await pushOn();if(!S.notifOn)return}await LN.schedule({notifications:[{id:1,title:'Farfuria zilei',body:enc(),channelId:'farfuria',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});$('#pushSt').textContent='Notificarea de test vine în 5 secunde.'}catch(e){$('#pushSt').textContent='Notificarea de test nu a mers: '+(e&&e.message||e)}return}
+ try{const reg=await navigator.serviceWorker.ready;if(Notification.permission!=='granted'){await Notification.requestPermission()}await reg.showNotification('Farfuria zilei',{body:enc(),icon:'icon-192.png',badge:'icon-192.png'});$('#pushSt').textContent='Notificarea de test a fost trimisă.'}catch(e){$('#pushSt').textContent='Notificarea de test nu a mers: '+(e&&e.message||e)}}
 // ---------- evenimente ----------
 document.addEventListener('click',e=>{const b=e.target.closest('button,[data-close]');if(!b)return;const d=b.dataset,t=dk(),L=day(t);
  if('close' in d&&(b.tagName==='BUTTON'||e.target===b)){clearInterval(cookT);closeModal();return}
@@ -2517,13 +2534,13 @@ function saveProfile(){const f=$('#pf');if(f&&f.reportValidity&&!f.reportValidit
  const old=S.profile||{};S.profile={...old,sex:v('sex'),age:+v('age'),h:+v('h'),w0:num('w0'),goal:num('goal'),act:+v('act'),def:+v('def')||500,kcal:num('kcal')||null,motiv:v('motiv').trim(),close:v('close')||'21:00',start:v('start')||dk()};
  const ck=n=>[...document.querySelectorAll('input[name='+n+']:checked')].map(x=>x.value);const nc={lvl:+v('lvl'),wd:+v('wd'),we:+v('we'),ap:ck('ap'),no:ck('no'),fav:ck('fav'),fam:+v('fam')||4,noi:v('noi')==='1'};
  const oc=Object.assign({},DEF_COOK,old.cook||{});if(['lvl','wd','we','ap','no','fav','noi'].some(k=>JSON.stringify(nc[k])!==JSON.stringify(oc[k]))){const t=dk();Object.keys(S.plan).forEach(k=>{if(k>t||(k===t&&!(S.log[t]&&S.log[t].items.cina)))delete S.plan[k]})}
- S.profile.cook=nc;
+ S.profile.cook=nc;if(LN&&S.notifOn)setTimeout(scheduleLocal,0);
  if(!old.w0){day(S.profile.start).w=S.profile.w0}save();view='azi';location.hash='azi';render()}
 function route(){const h=location.hash.slice(1);view=['azi','mancaruri','progres','profil'].includes(h)?h:'azi';closeModal();render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 route();
 setInterval(()=>{const a=document.activeElement;if(S.profile&&view==='azi'&&!$('#modal').innerHTML&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)))render()},60000);
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e))}
+if(!CAP&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(e=>console.warn(e))}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
 </script></body></html>
