@@ -2230,7 +2230,7 @@ const kg=n=>n==null||isNaN(n)?'–':n.toFixed(1).replace('.',',')+' kg';
 
 let S={profile:null,log:{},plan:{},cravings:[],actions:DEF_ACTIONS.slice(),savedAt:0};
 try{const l=JSON.parse(localStorage.getItem('farfuria')||'null');if(l)S=Object.assign(S,l)}catch(e){}
-let saveT=null;const VAPID='BDRN190xihef-Mchj3t9Jlk8TBGsk1x03kvNbYy2EWTB7e26YoETlzG5HVXGk_W6afwyScXYGdlY2XxJgL5Gq0U';
+let saveT=null;
 function save(){S.savedAt=Date.now();try{localStorage.setItem('farfuria',JSON.stringify(S))}catch(e){}}
 
 // ---------- calcule ----------
@@ -2457,9 +2457,13 @@ function pushStatus(){if(!('serviceWorker' in navigator)||!('PushManager' in win
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...b].map(c=>c.charCodeAt(0)))};
 async function pushOn(){const st=$('#pushSt');try{if(!('serviceWorker' in navigator)||!('PushManager' in window)){st.textContent=pushStatus();return}
  const perm=await Notification.requestPermission();if(perm!=='granted'){st.textContent='Fără permisiune nu pot trimite notificări. O poți da din setările telefonului.';return}
- const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
- const code=btoa(unescape(encodeURIComponent(JSON.stringify({s:sub.toJSON(),start:S.profile.start}))));S.pushCode=code;save();st.textContent=pushStatus();
- $('#pushCode').innerHTML=`<p style="margin:12px 0 6px"><b>Ultimul pas:</b> copiază codul de mai jos și trimite-mi-l în chat. Îl pun în serviciul care trimite notificările.</p><textarea id="pushTxt" readonly style="min-height:90px;font-size:12px">${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="pri" id="pushCopy">Copiază codul</button></div><p class="mute" id="pushMsg"></p>`}
+ const reg=await navigator.serviceWorker.ready;
+ if(!S.vapid){const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign']);const raw=new Uint8Array(await crypto.subtle.exportKey('raw',kp.publicKey));const jwk=await crypto.subtle.exportKey('jwk',kp.privateKey);S.vapid={pub:btoa(String.fromCharCode(...raw)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),d:jwk.d};save()}
+ let sub=await reg.pushManager.getSubscription();
+ if(sub){const k=sub.options&&sub.options.applicationServerKey;const cur=k?btoa(String.fromCharCode(...new Uint8Array(k))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''):'';if(cur!==S.vapid.pub){await sub.unsubscribe();sub=null}}
+ if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(S.vapid.pub)});
+ const code=btoa(unescape(encodeURIComponent(JSON.stringify({s:sub.toJSON(),start:S.profile.start,v:S.vapid.d}))));S.pushCode=code;save();st.textContent=pushStatus();
+ $('#pushCode').innerHTML=`<p style="margin:12px 0 6px"><b>Ultimul pas:</b> copiază codul de mai jos și pune-l pe GitHub ca secret cu numele <b>PUSH_CODES</b> (pașii sunt în chat). Codul e personal: nu-l trimite altcuiva.</p><textarea id="pushTxt" readonly style="min-height:90px;font-size:12px">${esc(code)}</textarea><div class="row" style="margin-top:8px"><button class="pri" id="pushCopy">Copiază codul</button></div><p class="mute" id="pushMsg"></p>`}
  catch(e){st.textContent='Nu am putut activa notificările: '+(e&&e.message||e)}}
 async function pushTest(){try{const reg=await navigator.serviceWorker.ready;if(Notification.permission!=='granted'){await Notification.requestPermission()}await reg.showNotification('Farfuria zilei',{body:enc(),icon:'icon-192.png',badge:'icon-192.png'});$('#pushSt').textContent='Notificarea de test a fost trimisă.'}catch(e){$('#pushSt').textContent='Notificarea de test nu a mers: '+(e&&e.message||e)}}
 // ---------- evenimente ----------
@@ -2502,7 +2506,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,[data-clo
  else if(b.id==='impGo'){try{const o=JSON.parse($('#impT').value);if(!o||typeof o!=='object'||!o.log)throw 0;S=Object.assign({profile:null,log:{},plan:{},cravings:[],actions:DEF_ACTIONS.slice()},o);save();closeModal();location.hash='azi';route()}catch(e){$('#impMsg').textContent='Textul nu pare să fie o copie a datelor. Copiază din nou din versiunea veche.'}}
  else if(b.id==='pushOn')pushOn();
  else if(b.id==='pushTest')pushTest();
- else if(b.id==='pushCopy'){navigator.clipboard?.writeText($('#pushTxt').value).then(()=>$('#pushMsg').textContent='Copiat. Trimite-mi codul în chat.',()=>{$('#pushTxt').select();$('#pushMsg').textContent='Selectează textul și copiază-l manual.'})}
+ else if(b.id==='pushCopy'){navigator.clipboard?.writeText($('#pushTxt').value).then(()=>$('#pushMsg').textContent='Copiat. Acum pune-l pe GitHub ca secret PUSH_CODES.',()=>{$('#pushTxt').select();$('#pushMsg').textContent='Selectează textul și copiază-l manual.'})}
  else if(b.id==='copy'){navigator.clipboard?.writeText(JSON.stringify(S)).then(()=>$('#copyMsg').textContent='Copiat.',()=>$('#copyMsg').textContent='Copierea nu a mers în acest browser.')}
  else if(b.id==='pfGo')saveProfile();
  else if(b.id==='unreach'){delete S.profile.reached;save();render()}

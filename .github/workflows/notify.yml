@@ -22,5 +22,3 @@ jobs:
         env:
           SLOT: ${{ github.event.inputs.slot }}
           PUSH_CODES: ${{ secrets.PUSH_CODES }}
-          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}
-          VAPID_SUB: ${{ vars.VAPID_SUB }}

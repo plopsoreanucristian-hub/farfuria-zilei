@@ -18,8 +18,6 @@ if not codes:
     print("Nu există niciun cod de notificare (secretul PUSH_CODES e gol).")
     sys.exit(0)
 
-with open("vapid.pem", "w") as f:
-    f.write(os.environ["VAPID_PRIVATE"])
 
 ok = 0
 for code in codes:
@@ -35,7 +33,7 @@ for code in codes:
         body, title = M["21"][now.timetuple().tm_yday % len(M["21"])], "Bucătăria se închide"
     try:
         webpush(subscription_info=info["s"], data=json.dumps({"title": title, "body": body, "tag": "farfuria-" + slot}, ensure_ascii=False),
-                vapid_private_key="vapid.pem", vapid_claims={"sub": os.environ.get("VAPID_SUB", "mailto:noreply@example.com")}, ttl=3600)
+                vapid_private_key=info["v"], vapid_claims={"sub": "https://plopsoreanucristian-hub.github.io"}, ttl=3600)
         ok += 1
     except WebPushException as e:
         print("Eroare la trimitere:", getattr(e.response, "status_code", ""), e)
